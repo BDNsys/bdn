@@ -130,7 +130,13 @@ export function Footer() {
       </div>
 
       <div className="container footer-bottom">
-        <p>© {new Date().getFullYear()} BDN. All rights reserved.</p>
+        <a
+          href="/admin/"
+          className="footer-copyright"
+          style={{ color: "inherit", textDecoration: "none" }}
+        >
+          © {new Date().getFullYear()} BDN. All rights reserved.
+        </a>
         <a href="/static/bdnpage/pdf/bdn_profolio.pdf" target="_blank" rel="noreferrer">
           Company portfolio (PDF)
         </a>

@@ -13,6 +13,7 @@ import {
 import { api } from "../lib/api";
 import type { HomeFeed, Package, Project } from "../lib/types";
 import { HeroScene } from "../components/HeroScene";
+import { FloatingGlassCards } from "../components/FloatingGlassCards";
 import { Navbar } from "../components/Navbar";
 import { Footer } from "../components/Footer";
 import { Typewriter } from "../components/Typewriter";
@@ -229,6 +230,7 @@ export function Home() {
               transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1], delay: 0.15 }}
             >
               <HeroScene />
+              <FloatingGlassCards />
             </motion.div>
           </div>
         </section>

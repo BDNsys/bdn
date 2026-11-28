@@ -17,6 +17,10 @@ Including another URLconf
 from django.contrib import admin
 from django.urls import path, re_path, include
 
+admin.site.site_header = "BDN Admin Dashboard"
+admin.site.site_title = "BDN Admin"
+admin.site.index_title = "Welcome to BDN Admin"
+
 from . import views
 from django.conf import settings
 from django.conf.urls.static import static

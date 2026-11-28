@@ -3245,3 +3245,65 @@ p:last-child {
   .vacancy-row {
     transition: none !important;
   }
+
+/* =========================================================
+   Liquid glass cards
+   ========================================================= */
+.glass-card {
+  position: relative;
+  border-radius: 22px;
+  background: linear-gradient(180deg,
+    rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.06));
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.35),
+    inset 0 1px 1px rgba(255, 255, 255, 0.5),
+    inset 0 -8px 20px rgba(255, 255, 255, 0.06),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.18);
+  color: var(--text);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+  overflow: hidden;
+}
+
+.glass-card--floating {
+  position: absolute;
+  z-index: 3;
+  padding: 14px 18px;
+  min-width: 150px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  pointer-events: none;
+  animation: glass-float 6s ease-in-out infinite;
+}
+
+.glass-card--floating:nth-child(2) { animation-delay: 1.2s; }
+.glass-card--floating:nth-child(3) { animation-delay: 2.4s; }
+
+@keyframes glass-float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-12px); }
+}
+
+.floating-glass-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.floating-glass-overlay .glass-card__label {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.floating-glass-overlay .glass-card__meta {
+  display: block;
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0.7;
+  margin-top: 2px;
+}
