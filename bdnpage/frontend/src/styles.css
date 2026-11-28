@@ -4601,10 +4601,18 @@ p:last-child {
   position: absolute;
   left: 50%;
   bottom: -8px;
-  transform: translateX(-50%);
+  transform: translate(-50%, 8px);
+  opacity: 0;
   display: flex;
   gap: 6px;
   z-index: 3;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.team-card--glass:hover .team-socials,
+.team-card--glass:focus-within .team-socials {
+  opacity: 1;
+  transform: translate(-50%, 0);
 }
 
 .team-social {
@@ -4633,8 +4641,8 @@ p:last-child {
 }
 
 @keyframes team-social-float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-4px); }
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -4px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -4646,5 +4654,10 @@ p:last-child {
   .team-card--glass:hover .team-photo img,
   .team-card--glass:hover .team-photo .avatar-fallback {
     transform: none;
+  }
+
+  .team-socials {
+    opacity: 1;
+    transform: translate(-50%, 0);
   }
 }

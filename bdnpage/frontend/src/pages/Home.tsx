@@ -481,10 +481,25 @@ export function Home() {
               <div className="team-grid">
                 {feed.personnel.map((person, index) => {
                   const socials = [
-                    { key: "facebook", href: person.facebook, label: "Facebook", Icon: Facebook },
-                    { key: "instagram", href: person.instagram, label: "Instagram", Icon: Instagram },
-                    { key: "linkedin", href: person.linkedin, label: "LinkedIn", Icon: Linkedin },
-                  ].filter((social) => Boolean(social.href));
+                    {
+                      key: "facebook",
+                      href: person.facebook || "https://facebook.com",
+                      label: "Facebook",
+                      Icon: Facebook,
+                    },
+                    {
+                      key: "instagram",
+                      href: person.instagram || "https://instagram.com",
+                      label: "Instagram",
+                      Icon: Instagram,
+                    },
+                    {
+                      key: "linkedin",
+                      href: person.linkedin || "https://linkedin.com",
+                      label: "LinkedIn",
+                      Icon: Linkedin,
+                    },
+                  ];
 
                   return (
                     <Reveal key={person.id} delay={index * 0.08}>
@@ -501,23 +516,21 @@ export function Home() {
                                 .slice(0, 2)}
                             </span>
                           )}
-                          {socials.length > 0 && (
-                            <div className="team-socials">
-                              {socials.map(({ key, href, label, Icon }) => (
-                                <a
-                                  key={key}
-                                  href={href}
-                                  target="_blank"
-                                  rel="noreferrer"
-                                  className="team-social"
-                                  aria-label={`${person.name} on ${label}`}
-                                  title={label}
-                                >
-                                  <Icon size={15} />
-                                </a>
-                              ))}
-                            </div>
-                          )}
+                          <div className="team-socials">
+                            {socials.map(({ key, href, label, Icon }) => (
+                              <a
+                                key={key}
+                                href={href}
+                                target="_blank"
+                                rel="noreferrer"
+                                className="team-social"
+                                aria-label={`${person.name} on ${label}`}
+                                title={label}
+                              >
+                                <Icon size={15} />
+                              </a>
+                            ))}
+                          </div>
                         </div>
                         <h3>{person.name}</h3>
                         <p className="team-role">{person.position}</p>
