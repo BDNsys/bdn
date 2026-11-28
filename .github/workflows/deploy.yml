@@ -19,3 +19,6 @@ jobs:
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
           server-dir: ${{ secrets.FTP_DIR }}
+          script: |
+            chmod +x /home/bdnsysif/bdnsys.com/nazri_bdn/bdn
+            /home/bdnsysif/bdnsys.com/nazri_bdn/bdn
