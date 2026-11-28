@@ -10,20 +10,20 @@ jobs:
     runs-on: ubuntu-latest
     steps:    
       - name: Debug FTP configuration
-          env:
-            FTP_HOST: ${{ secrets.FTP_HOST }}
-            FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
-            FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
-            FTP_DIR: ${{ secrets.FTP_DIR }}
-          run: |
-            echo "FTP_HOST: $FTP_HOST"
-            echo "FTP_USERNAME: $FTP_USERNAME"
-            echo "FTP_DIR: $FTP_DIR"
-            echo "FTP_PASSWORD length: ${#FTP_PASSWORD}"
-            echo "FTP_HOST configured: $([ -n "$FTP_HOST" ] && echo YES || echo NO)"
-            echo "FTP_USERNAME configured: $([ -n "$FTP_USERNAME" ] && echo YES || echo NO)"
-            echo "FTP_PASSWORD configured: $([ -n "$FTP_PASSWORD" ] && echo YES || echo NO)"
-            echo "FTP_DIR configured: $([ -n "$FTP_DIR" ] && echo YES || echo NO)"
+        env:
+          FTP_HOST: ${{ secrets.FTP_HOST }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+          FTP_DIR: ${{ secrets.FTP_DIR }}
+        run: |
+          echo "FTP_HOST: $FTP_HOST"
+          echo "FTP_USERNAME: $FTP_USERNAME"
+          echo "FTP_DIR: $FTP_DIR"
+          echo "FTP_PASSWORD length: ${#FTP_PASSWORD}"
+          echo "FTP_HOST configured: $([ -n "$FTP_HOST" ] && echo YES || echo NO)"
+          echo "FTP_USERNAME configured: $([ -n "$FTP_USERNAME" ] && echo YES || echo NO)"
+          echo "FTP_PASSWORD configured: $([ -n "$FTP_PASSWORD" ] && echo YES || echo NO)"
+          echo "FTP_DIR configured: $([ -n "$FTP_DIR" ] && echo YES || echo NO)"
       - name: Checkout code
         uses: actions/checkout@v4
 
