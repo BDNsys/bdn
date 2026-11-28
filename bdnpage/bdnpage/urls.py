@@ -15,8 +15,7 @@ Including another URLconf
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
 from django.contrib import admin
-from django.urls import path, include
-from django.views.generic import TemplateView
+from django.urls import path, re_path, include
 
 from . import views
 from django.conf import settings
@@ -24,12 +23,16 @@ from django.conf.urls.static import static
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('',views.homepage, name="home" ),
+    path('api/', include(('api.urls', 'api'))),
+    path('', views.spa, name="home"),
+    # React router routes. Both slash variants resolve to the same app shell.
+    path('about', views.spa, name="about"),
+    path('about/', views.spa),
+    re_path(r'^(?:projects|careers|customize)/?$', views.spa, name="spa_routes"),
     path('contactUs/', include(('contactUs.urls', 'contactUs'))),
     path('testimonials/', include(('testimonial.urls', 'testimonial'))),
     path('package/', include(('package.urls', 'package'))),
     path('project/', include(('project.urls', 'project'))),
     path('personnel/', include(('personnel.urls', 'personnel'))),
     path('vacancies/', include(('vacancy.urls', 'vacancy'))),
-    path("about/", views.about,name="about"),
 ] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
