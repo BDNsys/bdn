@@ -131,7 +131,7 @@ export function Footer() {
 
       <div className="container footer-bottom">
         <a
-          href="/dashboard"
+          href="/dashboard/login"
           className="footer-copyright"
           style={{ color: "inherit", textDecoration: "none" }}
         >

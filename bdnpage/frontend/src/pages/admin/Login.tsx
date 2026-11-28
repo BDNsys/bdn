@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Eye, EyeOff, Lock, User } from "lucide-react";
 import { adminApi, setAdminToken } from "../../lib/adminApi";
@@ -6,6 +6,11 @@ import { adminApi, setAdminToken } from "../../lib/adminApi";
 export function AdminLogin() {
   const navigate = useNavigate();
   const [username, setUsername] = useState("");
+  useEffect(() => {
+    if (localStorage.getItem("bdn-admin-token")) {
+      navigate("/dashboard", { replace: true });
+    }
+  }, [navigate]);
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [remember, setRemember] = useState(false);
