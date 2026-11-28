@@ -4296,3 +4296,140 @@ p:last-child {
   .admin-login-right { padding: 32px 20px; }
   .admin-login-container { border-radius: 0; }
 }
+
+/* Dashboard charts & activity */
+.admin-charts-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.admin-chart-card {
+  padding: 22px;
+}
+
+.admin-chart-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.admin-chart-head h2 {
+  margin: 0;
+  font-size: 1.05rem;
+  font-family: var(--font-display);
+  color: var(--text);
+}
+
+.admin-chart-head span {
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.admin-chart-body {
+  width: 100%;
+}
+
+.admin-chart-body--pie {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 12px;
+  align-items: center;
+}
+
+.admin-chart-empty {
+  height: 260px;
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+  font-style: italic;
+  font-size: 0.9rem;
+}
+
+.admin-pie-legend {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.admin-pie-legend-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.82rem;
+  color: var(--text);
+}
+
+.admin-pie-legend-item .dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex: none;
+}
+
+.admin-pie-legend-item .name { flex: 1; color: var(--muted); }
+.admin-pie-legend-item .val { font-weight: 600; color: var(--text); }
+
+.admin-activity-card {
+  padding: 22px;
+}
+
+.admin-activity-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.admin-activity-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.admin-activity-item:last-child { border-bottom: none; }
+
+.admin-activity-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--tint-orange);
+  color: var(--orange-deep);
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+
+.admin-activity-body { flex: 1; min-width: 0; }
+
+.admin-activity-title {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.admin-activity-sub {
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.admin-activity-time {
+  font-size: 0.75rem;
+  color: var(--muted-2);
+  white-space: nowrap;
+}
+
+@media (max-width: 900px) {
+  .admin-charts-grid { grid-template-columns: 1fr; }
+  .admin-chart-body--pie { grid-template-columns: 1fr; }
+}

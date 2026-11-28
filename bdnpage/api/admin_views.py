@@ -1,4 +1,6 @@
 from django.contrib.auth import authenticate
+from django.db.models import Count
+from django.db.models.functions import TruncMonth
 from django.contrib.auth.models import User
 from rest_framework import permissions, status, viewsets
 from rest_framework.authtoken.models import Token
@@ -80,8 +82,99 @@ class StatsView(APIView):
                 "orders": Order.objects.count(),
                 "comments": Comment.objects.count(),
                 "subscribers": Subscriber.objects.count(),
+                "notifications_unread": Notification.objects.filter(is_read=False).count(),
             }
         )
+
+
+class ActivityView(APIView):
+    permission_classes = [IsAdminUserPermission]
+
+    def get(self, request):
+        items = []
+        for order in Order.objects.select_related("package").order_by("-added_date")[:5]:
+            items.append(
+                {
+                    "type": "order",
+                    "title": f"New order from {order.name}",
+                    "subtitle": order.package.name if order.package else "Custom order",
+                    "time": order.added_date.isoformat() if order.added_date else None,
+                }
+            )
+        for project in Project.objects.order_by("-added_date")[:5]:
+            items.append(
+                {
+                    "type": "project",
+                    "title": f"Project added: {project.title}",
+                    "subtitle": project.category.name if project.category else "Uncategorized",
+                    "time": project.added_date.isoformat() if project.added_date else None,
+                }
+            )
+        for comment in Comment.objects.order_by("-added_date")[:5]:
+            items.append(
+                {
+                    "type": "comment",
+                    "title": f"New comment from {comment.name}",
+                    "subtitle": comment.email,
+                    "time": comment.added_date.isoformat() if comment.added_date else None,
+                }
+            )
+        for sub in Subscriber.objects.order_by("-added_date")[:5]:
+            items.append(
+                {
+                    "type": "subscriber",
+                    "title": f"New subscriber: {sub.email}",
+                    "subtitle": "Newsletter",
+                    "time": sub.added_date.isoformat() if sub.added_date else None,
+                }
+            )
+        items.sort(key=lambda x: x["time"] or "", reverse=True)
+        return Response(items[:12])
+
+
+class ChartDataView(APIView):
+    permission_classes = [IsAdminUserPermission]
+
+    def get(self, request):
+        # Monthly counts for the last 6 months
+        months = []
+        for model, key in [(Order, "orders"), (Project, "projects"), (Subscriber, "subscribers")]:
+            qs = (
+                model.objects.annotate(m=TruncMonth("added_date"))
+                .values("m")
+                .annotate(c=Count("id"))
+                .order_by("m")
+            )
+            for row in qs:
+                pass
+        # Build a unified month list
+        month_set = set()
+        data_map = {}
+        for model, key in [(Order, "orders"), (Project, "projects"), (Subscriber, "subscribers")]:
+            qs = (
+                model.objects.annotate(m=TruncMonth("added_date"))
+                .values("m")
+                .annotate(c=Count("id"))
+                .order_by("m")
+            )
+            for row in qs:
+                m = row["m"]
+                if m is None:
+                    continue
+                label = m.strftime("%b %Y")
+                month_set.add(label)
+                data_map.setdefault(label, {"month": label, "orders": 0, "projects": 0, "subscribers": 0})
+                data_map[label][key] = row["c"]
+        monthly = sorted(data_map.values(), key=lambda x: x["month"])
+        # Distribution of content types
+        distribution = [
+            {"name": "Packages", "value": Package.objects.count()},
+            {"name": "Projects", "value": Project.objects.count()},
+            {"name": "Team", "value": Personnel.objects.count()},
+            {"name": "Vacancies", "value": Vacancy.objects.count()},
+            {"name": "Testimonials", "value": Testimonials.objects.count()},
+        ]
+        return Response({"monthly": monthly, "distribution": distribution})
 
 
 # Generic admin viewsets (admin only)

@@ -24,6 +24,8 @@ urlpatterns = [
     path("auth/logout/", admin_views.LogoutView.as_view(), name="admin-logout"),
     path("auth/me/", admin_views.MeView.as_view(), name="admin-me"),
     path("admin/stats/", admin_views.StatsView.as_view(), name="admin-stats"),
+    path("admin/activity/", admin_views.ActivityView.as_view(), name="admin-activity"),
+    path("admin/chart-data/", admin_views.ChartDataView.as_view(), name="admin-chart-data"),
     path("", include(router.urls)),
     path("home/", views.HomeFeedView.as_view(), name="home_feed"),
     path("packages/", views.PackageListView.as_view(), name="packages"),
