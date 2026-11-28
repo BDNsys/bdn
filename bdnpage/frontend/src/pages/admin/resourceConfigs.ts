@@ -40,7 +40,7 @@ export const resources: Record<string, ResourceConfig> = {
       { name: "description", label: "Description", type: "textarea" },
       { name: "image", label: "Image", type: "image" },
       { name: "most_pop", label: "Most popular", type: "boolean" },
-      { name: "features", label: "Features (comma IDs)", type: "text", help: "Comma-separated feature IDs" },
+      { name: "features", label: "Features", type: "multiselect", help: "Select the features included in this package." },
     ],
   },
   projects: {

@@ -9,6 +9,7 @@ function emptyForm(config: ResourceConfig): Record<string, any> {
   for (const f of config.fields) {
     if (f.type === "boolean") o[f.name] = false;
     else if (f.type === "number") o[f.name] = "";
+    else if (f.name === "features") o[f.name] = [];
     else o[f.name] = "";
   }
   return o;
@@ -20,7 +21,7 @@ function toForm(config: ResourceConfig, row: any): Record<string, any> {
     if (row[f.name] !== undefined && row[f.name] !== null) {
       if (f.type === "boolean") o[f.name] = !!row[f.name];
       else if (f.name === "features") {
-        o[f.name] = Array.isArray(row[f.name]) ? row[f.name].join(",") : row[f.name];
+        o[f.name] = Array.isArray(row[f.name]) ? row[f.name] : [];
       } else o[f.name] = row[f.name];
     }
   }
@@ -36,11 +37,8 @@ function buildFormData(config: ResourceConfig, form: Record<string, any>, files:
     } else if (f.type === "boolean") {
       fd.append(f.name, val ? "true" : "false");
     } else if (f.name === "features") {
-      const ids = String(val || "")
-        .split(",")
-        .map((s) => s.trim())
-        .filter(Boolean);
-      ids.forEach((id) => fd.append("features", id));
+      const ids = Array.isArray(val) ? val : String(val || "").split(",").map((s) => s.trim()).filter(Boolean);
+      ids.forEach((id) => fd.append("features", String(id)));
     } else if (val !== "" && val !== null && val !== undefined) {
       fd.append(f.name, String(val));
     }
@@ -63,6 +61,7 @@ export function AdminResource() {
   const [saving, setSaving] = useState(false);
   const [query, setQuery] = useState("");
   const [page, setPage] = useState(1);
+  const [allFeatures, setAllFeatures] = useState<any[]>([]);
 
   const load = async () => {
     if (!config) return;
@@ -85,6 +84,12 @@ export function AdminResource() {
       setQuery("");
       setPage(1);
       load();
+      if (config.key === "packages") {
+        adminApi
+          .list("features")
+          .then((d) => setAllFeatures(Array.isArray(d) ? d : []))
+          .catch(() => setAllFeatures([]));
+      }
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [resource]);
@@ -162,6 +167,35 @@ export function AdminResource() {
   function renderField(f: FieldConfig) {
     const val = form[f.name];
     const set = (v: any) => setForm((prev) => ({ ...prev, [f.name]: v }));
+    if (f.name === "features") {
+      const selected: number[] = Array.isArray(val) ? val : [];
+      return (
+        <div className="admin-checkbox-grid">
+          {allFeatures.map((feat) => {
+            const checked = selected.includes(feat.id);
+            return (
+              <label key={feat.id} className="admin-check-card">
+                <input
+                  type="checkbox"
+                  checked={checked}
+                  onChange={(e) => {
+                    const next = e.target.checked
+                      ? [...selected, feat.id]
+                      : selected.filter((id) => id !== feat.id);
+                    set(next);
+                  }}
+                />
+                <span>
+                  <strong>{feat.name}</strong>
+                  {feat.category && <small>{feat.category}</small>}
+                </span>
+              </label>
+            );
+          })}
+          {allFeatures.length === 0 && <span className="admin-muted">No features available.</span>}
+        </div>
+      );
+    }
     switch (f.type) {
       case "textarea":
         return <textarea value={val ?? ""} onChange={(e) => set(e.target.value)} required={f.required} rows={4} />;

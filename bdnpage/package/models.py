@@ -19,6 +19,9 @@ class Feature(models.Model):
     price = models.FloatField(default=0)
     category=models.ForeignKey(Category, on_delete=models.SET_NULL, null=True, blank=True)
 
+    class Meta:
+        ordering = ['category__name', 'name']
+
     def __str__(self):
         return str(self.name)
 
@@ -33,6 +36,9 @@ class Package(models.Model):
     description = models.TextField(max_length=1000)
     most_pop=models.BooleanField(default=False)
     added_date = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ['-added_date']
 
     @property
     def features_display(self):
