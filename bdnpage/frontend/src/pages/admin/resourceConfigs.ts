@@ -40,6 +40,7 @@ export const resources: Record<string, ResourceConfig> = {
       { name: "description", label: "Description", type: "textarea" },
       { name: "image", label: "Image", type: "image" },
       { name: "most_pop", label: "Most popular", type: "boolean" },
+      { name: "sort_order", label: "Sort order", type: "number", help: "Lower number shows first (Starter=1, Professional=2, Advanced=3, Premium=4)." },
       { name: "features", label: "Features", type: "multiselect", help: "Select the features included in this package." },
     ],
   },

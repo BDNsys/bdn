@@ -4490,3 +4490,26 @@ p:last-child {
   font-size: 0.85rem;
   font-style: italic;
 }
+
+/* Package feature toggle */
+.feature-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 10px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: transparent;
+  color: var(--orange-deep);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.feature-toggle:hover {
+  background: var(--tint-orange);
+  border-color: var(--orange);
+  color: var(--orange-deep);
+}

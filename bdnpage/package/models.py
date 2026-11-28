@@ -36,9 +36,10 @@ class Package(models.Model):
     description = models.TextField(max_length=1000)
     most_pop=models.BooleanField(default=False)
     added_date = models.DateTimeField(auto_now_add=True)
+    sort_order = models.IntegerField(default=0)
 
     class Meta:
-        ordering = ['-added_date']
+        ordering = ['sort_order', 'name']
 
     @property
     def features_display(self):

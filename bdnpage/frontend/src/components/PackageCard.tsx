@@ -1,4 +1,5 @@
-import { ArrowRight, Check, Sparkles } from "lucide-react";
+import { useState } from "react";
+import { ArrowRight, Check, ChevronDown, ChevronUp, Sparkles } from "lucide-react";
 import type { Package } from "../lib/types";
 
 type PackageCardProps = {
@@ -8,11 +9,13 @@ type PackageCardProps = {
 };
 
 export function PackageCard({ pkg, onOrder, index }: PackageCardProps) {
+  const [expanded, setExpanded] = useState(false);
   const totalShown = pkg.feature_groups.reduce(
     (count, group) => count + Math.min(group.features.length, 3),
     0,
   );
   const remaining = Math.max(pkg.feature_count - totalShown, 0);
+  const hasMore = pkg.feature_groups.some((g) => g.features.length > 3) || remaining > 0;
 
   return (
     <article
@@ -38,22 +41,39 @@ export function PackageCard({ pkg, onOrder, index }: PackageCardProps) {
           <div className="feature-group" key={group.category}>
             <span className="feature-group-name">{group.category}</span>
             <ul>
-              {group.features.slice(0, 3).map((feature) => (
+              {(expanded ? group.features : group.features.slice(0, 3)).map((feature) => (
                 <li key={feature.id}>
                   <Check size={14} strokeWidth={2.6} />
                   {feature.name}
                 </li>
               ))}
             </ul>
-            {group.features.length > 3 && (
+            {!expanded && group.features.length > 3 && (
               <span className="feature-more">
                 +{group.features.length - 3} more in {group.category}
               </span>
             )}
           </div>
         ))}
-        {remaining > 0 && (
+        {!expanded && remaining > 0 && (
           <p className="package-total">{pkg.feature_count} features in total</p>
+        )}
+        {hasMore && (
+          <button
+            type="button"
+            className="feature-toggle"
+            onClick={() => setExpanded((v) => !v)}
+          >
+            {expanded ? (
+              <>
+                Show less <ChevronUp size={14} />
+              </>
+            ) : (
+              <>
+                Show all features <ChevronDown size={14} />
+              </>
+            )}
+          </button>
         )}
       </div>
 
