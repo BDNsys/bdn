@@ -55,8 +55,18 @@ export const resources: Record<string, ResourceConfig> = {
       { name: "description", label: "Description", type: "textarea" },
       { name: "image", label: "Image", type: "image" },
       { name: "link", label: "Link", type: "url" },
-      { name: "category", label: "Category ID", type: "number" },
+      {
+        name: "category",
+        label: "Category",
+        type: "select",
+        options: [
+          { value: "2", label: "Branding" },
+          { value: "3", label: "Web Development" },
+          { value: "4", label: "Digital Marketing" },
+        ],
+      },
       { name: "date", label: "Date", type: "text" },
+      { name: "is_logo", label: "Show as logo card", type: "boolean", help: "Fits the image inside the card instead of cropping it." },
     ],
   },
   personnel: {

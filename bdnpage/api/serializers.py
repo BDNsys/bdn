@@ -94,6 +94,7 @@ class ProjectSerializer(ImageURLMixin, serializers.ModelSerializer):
             "image",
             "category",
             "date",
+            "is_logo",
             "added_date",
         ]
 

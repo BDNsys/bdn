@@ -68,27 +68,6 @@ const marqueeWords = [
   "Strategy",
 ];
 
-const clients = [
-  "Abiye",
-  "Aero",
-  "Ascending Motors",
-  "chosoe-05",
-  "dani logo kebena tour and travel2-02",
-  "Dek Logo",
-  "Grand Clinical Labratory",
-  "hamona Trading",
-  "Jungle juice",
-  "Kina Fashion",
-  "kiya Computer",
-  "Nitsu",
-  "piazza communication",
-  "Project pi ",
-  "rastered photography",
-  "Sample Tech",
-  "Ultra Med",
-  "wagaw",
-];
-
 function FeedSkeleton({ rows = 3 }: { rows?: number }) {
   return (
     <div className="skeleton-grid" aria-hidden="true">
@@ -266,27 +245,6 @@ export function Home() {
             ))}
           </div>
         </div>
-
-        <section className="section clients-section" id="clients">
-          <div className="container">
-            <SectionHeading
-              kicker="Trusted by"
-              title={<>Brands we've helped grow.</>}
-              align="center"
-            />
-            <div className="clients-grid">
-              {clients.map((name) => (
-                <div className="client-logo" key={name}>
-                  <img
-                    src={`/static/bdnpage/images/clients/${encodeURIComponent(name)}.png`}
-                    alt={name.trim()}
-                    loading="lazy"
-                  />
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
 
         <ScrollWorld />
 

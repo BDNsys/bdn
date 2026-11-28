@@ -14,7 +14,7 @@ export function ProjectCard({ project, onOpen }: ProjectCardProps) {
       onClick={() => onOpen(project)}
       aria-label={`View project: ${project.title}`}
     >
-      <span className="project-media">
+      <span className={`project-media ${project.is_logo ? "project-media--logo" : ""}`}>
         {project.image ? (
           <img src={project.image} alt="" loading="lazy" />
         ) : (

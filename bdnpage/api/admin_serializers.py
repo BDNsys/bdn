@@ -29,7 +29,7 @@ class AdminPackageSerializer(serializers.ModelSerializer):
 class AdminProjectSerializer(serializers.ModelSerializer):
     class Meta:
         model = Project
-        fields = ["id", "title", "description", "link", "image", "category", "date"]
+        fields = ["id", "title", "description", "link", "image", "category", "date", "is_logo"]
 
 
 class AdminPersonnelSerializer(serializers.ModelSerializer):

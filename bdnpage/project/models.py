@@ -13,6 +13,7 @@ class Project(models.Model):
     added_date = models.DateTimeField(auto_now_add=True)
     category = models.ForeignKey(Category,blank=True,null=True,on_delete=models.SET_NULL)
     date=models.DateField(null=True, blank=True)
+    is_logo = models.BooleanField(default=False)
 
     def get_absolute_url(self):
         return reverse("project:project_list")

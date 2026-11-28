@@ -4514,49 +4514,16 @@ p:last-child {
   color: var(--orange-deep);
 }
 
-/* =========================================================
-   Clients / trusted by
-   ========================================================= */
-.clients-section { background: var(--paper); }
-
-.clients-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-  gap: 18px;
-  margin-top: 40px;
-  align-items: center;
-}
-
-.client-logo {
-  display: grid;
-  place-items: center;
-  height: 90px;
-  padding: 12px;
-  border-radius: var(--radius-sm);
+/* Project logo cards (client logos shown as projects) */
+.project-media--logo {
   background: var(--card);
-  border: 1px solid var(--line);
-  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  padding: 24px;
 }
 
-.client-logo:hover {
-  transform: translateY(-3px);
-  box-shadow: var(--shadow-sm);
-  border-color: var(--orange);
-}
-
-.client-logo img {
-  max-height: 56px;
-  max-width: 100%;
-  width: auto;
+.project-media--logo img {
   object-fit: contain;
-  filter: grayscale(0.2);
-  transition: filter 0.25s ease;
 }
 
-.client-logo:hover img { filter: grayscale(0); }
-
-@media (max-width: 640px) {
-  .clients-grid { grid-template-columns: repeat(3, 1fr); }
-  .client-logo { height: 70px; }
-  .client-logo img { max-height: 40px; }
+.project-media--logo .project-hover {
+  border-radius: 22px;
 }
