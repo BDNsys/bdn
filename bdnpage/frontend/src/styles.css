@@ -17,6 +17,12 @@
   --orange-2: #ffb45c;
   --orange-deep: #c96c04;
   --cream: #f8e7d0;
+  --tint-orange: #fff4e6;
+  --tint-danger: #fdf0ee;
+  --on-ink: #fdf8f0;
+  --on-accent: #ffffff;
+  --success: #258a52;
+  --danger: #b42318;
   --radius-sm: 14px;
   --radius: 22px;
   --radius-lg: 32px;
@@ -96,7 +102,7 @@ p:last-child {
 
 ::selection {
   background: var(--orange);
-  color: #fff;
+  color: var(--on-accent);
 }
 
 :focus-visible {
@@ -150,7 +156,7 @@ p:last-child {
 }
 
 .section-title--light {
-  color: #fdf8f0;
+  color: var(--on-ink);
 }
 
 .section-lead {
@@ -183,7 +189,7 @@ p:last-child {
 
 .body-lg {
   font-size: 1.08rem;
-  color: #332b23;
+  color: var(--text);
 }
 
 .muted {
@@ -254,8 +260,8 @@ p:last-child {
   font-size: 0.72rem;
   font-weight: 600;
   letter-spacing: 0.03em;
-  background: #fff4e6;
-  color: #a65b04;
+  background: var(--tint-orange);
+  color: var(--orange-deep);
   white-space: nowrap;
 }
 
@@ -268,7 +274,7 @@ p:last-child {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #57d38a;
+  background: var(--success);
   box-shadow: 0 0 0 4px rgba(87, 211, 138, 0.16);
   flex: none;
 }
@@ -294,8 +300,8 @@ p:last-child {
 }
 
 .btn-primary {
-  background: linear-gradient(135deg, #ffa63a, #ec7c00);
-  color: #fff;
+  background: linear-gradient(135deg, var(--orange), var(--orange-deep));
+  color: var(--on-accent);
   box-shadow: 0 14px 34px -18px rgba(247, 148, 29, 0.95);
 }
 
@@ -318,7 +324,7 @@ p:last-child {
 .btn-on-dark {
   background: rgba(255, 255, 255, 0.06);
   border-color: rgba(255, 255, 255, 0.2);
-  color: #fdf8f0;
+  color: var(--on-ink);
   backdrop-filter: blur(10px);
 }
 
@@ -357,7 +363,7 @@ p:last-child {
 }
 
 .icon-btn:hover {
-  background: #fff;
+  background: var(--card);
   border-color: var(--line-strong);
   transform: rotate(90deg);
 }
@@ -385,7 +391,7 @@ p:last-child {
   width: 76px;
   height: 76px;
   object-fit: contain;
-  background: #fff;
+  background: var(--card);
   border-radius: 20px;
   padding: 8px;
 }
@@ -420,7 +426,7 @@ p:last-child {
   height: 3px;
   width: 100%;
   transform-origin: left;
-  background: linear-gradient(90deg, #ffb45c, var(--orange), #e27600);
+  background: linear-gradient(90deg, var(--orange-2), var(--orange), var(--orange-deep));
   z-index: 1600;
 }
 
@@ -431,7 +437,7 @@ p:last-child {
   position: fixed;
   inset: 0 0 auto;
   z-index: 1200;
-  color: #fdf8f0;
+  color: var(--on-ink);
   transition: background 0.3s ease, color 0.3s ease, box-shadow 0.3s ease,
     border-color 0.3s ease;
   border-bottom: 1px solid transparent;
@@ -464,7 +470,7 @@ p:last-child {
   width: 38px;
   height: 38px;
   object-fit: contain;
-  background: #fff;
+  background: var(--card);
   border-radius: 11px;
   padding: 3px;
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
@@ -518,7 +524,7 @@ p:last-child {
 }
 
 .nav--scrolled .nav-link.is-active {
-  color: #b35f02;
+  color: var(--orange-deep);
 }
 
 .nav-actions {
@@ -642,9 +648,9 @@ p:last-child {
    ========================================================= */
 .hero {
   position: relative;
-  background: radial-gradient(ellipse at 12% 8%, #241a10 0%, transparent 55%),
+  background: radial-gradient(ellipse at 12% 8%, var(--ink-2) 0%, transparent 55%),
     var(--ink);
-  color: #fdf8f0;
+  color: var(--on-ink);
   padding: clamp(132px, 15vh, 168px) 0 clamp(64px, 8vw, 96px);
   overflow: hidden;
   display: flex;
@@ -718,7 +724,7 @@ p:last-child {
 }
 
 .grad-text {
-  background: linear-gradient(100deg, #ffd2a0 0%, #f7941d 42%, #ffb45c 88%);
+  background: linear-gradient(100deg, var(--orange-2) 0%, var(--orange) 42%, var(--orange-2) 88%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -763,11 +769,11 @@ p:last-child {
   font-size: clamp(1.5rem, 2.6vw, 2rem);
   font-weight: 600;
   letter-spacing: -0.03em;
-  color: #fff;
+  color: var(--on-accent);
 }
 
 .typewriter {
-  color: #fff;
+  color: var(--on-accent);
   font-weight: 600;
 }
 
@@ -848,7 +854,7 @@ p:last-child {
    Marquee
    ========================================================= */
 .marquee {
-  background: #0a0807;
+  background: var(--ink);
   border-top: 1px solid rgba(255, 255, 255, 0.07);
   overflow: hidden;
   padding: 18px 0;
@@ -907,7 +913,7 @@ p:last-child {
 .about-card {
   position: relative;
   border-radius: var(--radius-lg);
-  background: linear-gradient(150deg, #fffdf9, #f3e6d3);
+  background: linear-gradient(150deg, var(--paper), var(--paper-2));
   border: 1px solid rgba(19, 15, 10, 0.06);
   padding: 40px;
   aspect-ratio: 1 / 1;
@@ -942,7 +948,7 @@ p:last-child {
   gap: 10px;
   padding: 12px 16px;
   border-radius: 16px;
-  background: #fff;
+  background: var(--card);
   border: 1px solid var(--line);
   box-shadow: var(--shadow-sm);
   font-size: 0.78rem;
@@ -979,7 +985,7 @@ p:last-child {
 
 .about-copy .body-lg {
   margin-top: 22px;
-  color: #332b23;
+  color: var(--text);
 }
 
 .about-actions {
@@ -1033,7 +1039,7 @@ p:last-child {
   width: 42px;
   height: 42px;
   border-radius: 12px;
-  background: #fff4e6;
+  background: var(--tint-orange);
   color: var(--orange-deep);
 }
 
@@ -1090,7 +1096,7 @@ p:last-child {
   height: 100%;
   padding: 18px 20px;
   border-radius: 18px;
-  background: #fff;
+  background: var(--card);
   border: 1px solid var(--line);
 }
 
@@ -1101,7 +1107,7 @@ p:last-child {
   height: 48px;
   flex: none;
   border-radius: 14px;
-  background: #fff4e6;
+  background: var(--tint-orange);
 }
 
 .category-icon img {
@@ -1146,7 +1152,7 @@ p:last-child {
 }
 
 .package-card--featured {
-  background: linear-gradient(180deg, #fff9f0, #fff 45%);
+  background: linear-gradient(180deg, var(--paper-2), var(--card) 45%);
   border-color: rgba(247, 148, 29, 0.55);
   box-shadow: 0 26px 60px -44px rgba(201, 108, 4, 0.6);
 }
@@ -1162,7 +1168,7 @@ p:last-child {
   padding: 6px 12px;
   border-radius: 999px;
   background: var(--ink);
-  color: #ffd7a6;
+  color: var(--orange-2);
   font-size: 0.68rem;
   font-weight: 600;
   letter-spacing: 0.05em;
@@ -1224,7 +1230,7 @@ p:last-child {
   align-items: flex-start;
   gap: 7px;
   font-size: 0.83rem;
-  color: #3d352c;
+  color: var(--text);
   line-height: 1.45;
 }
 
@@ -1255,7 +1261,7 @@ p:last-child {
 
 .package-card .btn {
   background: var(--ink);
-  color: #fff;
+  color: var(--on-accent);
   border-radius: 13px;
   font-size: 0.86rem;
   padding: 0.8rem 1rem;
@@ -1263,12 +1269,12 @@ p:last-child {
 }
 
 .package-card .btn:hover {
-  background: linear-gradient(135deg, #ffa63a, #e27600);
+  background: linear-gradient(135deg, var(--orange), var(--orange-deep));
   transform: none;
 }
 
 .package-card--featured .btn {
-  background: linear-gradient(135deg, #ffa63a, #e27600);
+  background: linear-gradient(135deg, var(--orange), var(--orange-deep));
 }
 
 .packages-foot {
@@ -1317,7 +1323,7 @@ p:last-child {
 .filter-chip.is-active {
   background: var(--ink);
   border-color: var(--ink);
-  color: #fff;
+  color: var(--on-accent);
 }
 
 .projects-grid {
@@ -1342,7 +1348,7 @@ p:last-child {
   aspect-ratio: 4 / 3;
   border-radius: 22px;
   overflow: hidden;
-  background: #ece3d6;
+  background: var(--ink-3);
   border: 1px solid var(--line);
 }
 
@@ -1365,7 +1371,7 @@ p:last-child {
   justify-content: space-between;
   padding: 18px;
   background: linear-gradient(180deg, rgba(13, 11, 9, 0.02) 40%, rgba(13, 11, 9, 0.78));
-  color: #fff;
+  color: var(--on-accent);
   font-size: 0.86rem;
   font-weight: 600;
   opacity: 0;
@@ -1389,7 +1395,7 @@ p:last-child {
   border-radius: 999px;
   background: rgba(13, 11, 9, 0.55);
   backdrop-filter: blur(8px);
-  color: #fff;
+  color: var(--on-accent);
   font-size: 0.67rem;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -1425,7 +1431,7 @@ p:last-child {
   width: 100%;
   height: 100%;
   min-height: 160px;
-  background: linear-gradient(140deg, #f4e7d4, #e8d5b9);
+  background: linear-gradient(140deg, var(--paper-2), var(--paper-2));
   color: rgba(201, 108, 4, 0.5);
   font-family: var(--font-display);
   font-weight: 700;
@@ -1454,7 +1460,7 @@ p:last-child {
   padding: 30px 22px;
   border-radius: 26px;
   border: 1px solid var(--line);
-  background: #fff;
+  background: var(--card);
   transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
@@ -1469,7 +1475,7 @@ p:last-child {
   margin: 0 auto 20px;
   border-radius: 50%;
   padding: 5px;
-  background: linear-gradient(135deg, #ffb45c, #f0e0c8);
+  background: linear-gradient(135deg, var(--orange-2), var(--cream));
 }
 
 .team-photo img,
@@ -1478,7 +1484,7 @@ p:last-child {
   height: 100%;
   border-radius: 50%;
   object-fit: cover;
-  border: 3px solid #fff;
+  border: 3px solid var(--on-accent);
 }
 
 .team-card h3 {
@@ -1531,7 +1537,7 @@ p:last-child {
   margin: 0;
   padding: 30px;
   border-radius: 24px;
-  background: #fff;
+  background: var(--card);
   border: 1px solid var(--line);
   height: 100%;
 }
@@ -1547,7 +1553,7 @@ p:last-child {
   font-size: 1.05rem;
   line-height: 1.55;
   letter-spacing: -0.015em;
-  color: #2c251d;
+  color: var(--text);
 }
 
 .testimonial-card figcaption {
@@ -1581,7 +1587,7 @@ p:last-child {
   position: relative;
   background: radial-gradient(ellipse at 88% 12%, rgba(247, 148, 29, 0.16), transparent 52%),
     var(--ink);
-  color: #fdf8f0;
+  color: var(--on-ink);
   padding: clamp(72px, 8.5vw, 118px) 0;
   overflow: hidden;
 }
@@ -1720,7 +1726,7 @@ p:last-child {
   height: 58px;
   border-radius: 50%;
   background: rgba(87, 211, 138, 0.14);
-  color: #258a52;
+  color: var(--success);
 }
 
 .success-icon--lg {
@@ -1754,7 +1760,7 @@ p:last-child {
   font-size: 0.76rem;
   font-weight: 600;
   letter-spacing: 0.04em;
-  color: #4a4137;
+  color: var(--text);
 }
 
 .field small {
@@ -1767,7 +1773,7 @@ p:last-child {
   width: 100%;
   border: 1px solid rgba(19, 15, 10, 0.14);
   border-radius: 12px;
-  background: #fff;
+  background: var(--card);
   padding: 0.82rem 0.9rem;
   font-size: 0.92rem;
   color: var(--text);
@@ -1782,7 +1788,7 @@ p:last-child {
 
 .field input::placeholder,
 .field textarea::placeholder {
-  color: #a79c8e;
+  color: var(--muted-2);
 }
 
 .field input:focus,
@@ -1795,7 +1801,7 @@ p:last-child {
 .field-error {
   font-style: normal;
   font-size: 0.76rem;
-  color: #b42318;
+  color: var(--danger);
 }
 
 .form-submit {
@@ -1812,9 +1818,9 @@ p:last-child {
 .form-error {
   padding: 10px 12px;
   border-radius: 10px;
-  background: #fdf0ee;
-  border: 1px solid #f3d3ce;
-  color: #a4281b;
+  background: var(--tint-danger);
+  border: 1px solid var(--danger);
+  color: var(--danger);
   font-size: 0.84rem;
 }
 
@@ -1822,7 +1828,7 @@ p:last-child {
   display: flex;
   align-items: flex-start;
   gap: 8px;
-  color: #22794a;
+  color: var(--success);
   font-size: 0.86rem;
 }
 
@@ -1844,7 +1850,7 @@ p:last-child {
    Footer
    ========================================================= */
 .footer {
-  background: #0a0807;
+  background: var(--ink);
   color: rgba(253, 248, 240, 0.6);
   padding: 68px 0 26px;
   border-top: 1px solid rgba(255, 255, 255, 0.06);
@@ -1891,7 +1897,7 @@ p:last-child {
 .social-btn:hover {
   background: var(--orange);
   border-color: var(--orange);
-  color: #fff;
+  color: var(--on-accent);
   transform: translateY(-2px);
 }
 
@@ -1900,7 +1906,7 @@ p:last-child {
   font-size: 0.7rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: #fdf8f0;
+  color: var(--on-ink);
   font-weight: 600;
   margin-bottom: 16px;
 }
@@ -1946,7 +1952,7 @@ p:last-child {
   min-width: 0;
   border: none;
   background: none;
-  color: #fdf8f0;
+  color: var(--on-ink);
   padding: 0 12px;
   font-size: 0.85rem;
 }
@@ -1966,14 +1972,14 @@ p:last-child {
   height: 38px;
   border-radius: 50%;
   background: var(--orange);
-  color: #fff;
+  color: var(--on-accent);
   cursor: pointer;
   flex: none;
   transition: background 0.2s ease;
 }
 
 .newsletter-form button:hover {
-  background: #ffa63a;
+  background: var(--orange);
 }
 
 .footer-bottom {
@@ -1997,8 +2003,8 @@ p:last-child {
    ========================================================= */
 .page-hero {
   position: relative;
-  background: radial-gradient(ellipse at 78% 6%, #231a10 0%, transparent 55%), var(--ink);
-  color: #fdf8f0;
+  background: radial-gradient(ellipse at 78% 6%, var(--ink-3) 0%, transparent 55%), var(--ink);
+  color: var(--on-ink);
   padding: clamp(126px, 15vh, 160px) 0 clamp(56px, 7vw, 88px);
   overflow: hidden;
 }
@@ -2067,7 +2073,7 @@ p:last-child {
 
 .about-story-card {
   background: var(--ink);
-  color: #fdf8f0;
+  color: var(--on-ink);
   border-radius: 26px;
   padding: 30px;
   display: flex;
@@ -2079,7 +2085,7 @@ p:last-child {
 
 .about-story-card img {
   width: 112px;
-  background: #fff;
+  background: var(--card);
   border-radius: 18px;
   padding: 6px;
 }
@@ -2109,7 +2115,7 @@ p:last-child {
   height: 100%;
   padding: 30px;
   border-radius: 24px;
-  background: #fff;
+  background: var(--card);
   border: 1px solid var(--line);
 }
 
@@ -2119,7 +2125,7 @@ p:last-child {
   width: 46px;
   height: 46px;
   border-radius: 13px;
-  background: #fff4e6;
+  background: var(--tint-orange);
   color: var(--orange-deep);
   margin-bottom: 18px;
 }
@@ -2145,7 +2151,7 @@ p:last-child {
 .stat-block {
   padding: 26px 22px;
   border-radius: 20px;
-  background: #fff;
+  background: var(--card);
   border: 1px solid var(--line);
 }
 
@@ -2177,7 +2183,7 @@ p:last-child {
   padding: clamp(26px, 3.4vw, 38px);
   border-radius: 26px;
   background: radial-gradient(ellipse at 92% 10%, rgba(247, 148, 29, 0.3), transparent 55%), var(--ink);
-  color: #fdf8f0;
+  color: var(--on-ink);
 }
 
 .cta-banner .eyebrow {
@@ -2191,7 +2197,7 @@ p:last-child {
 }
 
 .cta-banner--light {
-  background: linear-gradient(135deg, #fff6e9, #f7ecdb);
+  background: linear-gradient(135deg, var(--paper-2), var(--paper-2));
   color: var(--text);
   border: 1px solid rgba(247, 148, 29, 0.24);
 }
@@ -2232,7 +2238,7 @@ p:last-child {
   height: 52px;
   border-radius: 14px;
   border: 1px solid var(--line-strong);
-  background: #fff;
+  background: var(--card);
   padding: 0 16px 0 46px;
   font-size: 0.92rem;
 }
@@ -2266,7 +2272,7 @@ p:last-child {
   padding: 22px 26px;
   border-radius: 20px;
   border: 1px solid var(--line);
-  background: #fff;
+  background: var(--card);
   cursor: pointer;
   transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
 }
@@ -2335,7 +2341,7 @@ p:last-child {
   gap: 12px;
   padding: 16px;
   border-radius: 14px;
-  background: #fff;
+  background: var(--card);
   border: 1px solid var(--line);
 }
 
@@ -2354,7 +2360,7 @@ p:last-child {
 
 .vacancy-description {
   white-space: pre-line;
-  color: #4a4137;
+  color: var(--text);
 }
 
 .empty-card {
@@ -2362,7 +2368,7 @@ p:last-child {
   text-align: center;
   border-radius: 22px;
   border: 1px dashed var(--line-strong);
-  background: #fff;
+  background: var(--card);
 }
 
 .empty-card svg {
@@ -2402,7 +2408,7 @@ p:last-child {
 }
 
 .builder-block {
-  background: #fff;
+  background: var(--card);
   border: 1px solid var(--line);
   border-radius: 24px;
   padding: 26px;
@@ -2463,7 +2469,7 @@ p:last-child {
   padding: 11px 13px;
   border-radius: 12px;
   border: 1px solid var(--line);
-  background: #fff;
+  background: var(--card);
   cursor: pointer;
   font-size: 0.85rem;
   transition: border-color 0.2s ease, background 0.2s ease;
@@ -2476,7 +2482,7 @@ p:last-child {
 
 .check-card.is-checked {
   border-color: var(--orange);
-  background: #fff9f0;
+  background: var(--paper-2);
 }
 
 .check-card input {
@@ -2499,8 +2505,8 @@ p:last-child {
   flex: none;
   border-radius: 6px;
   border: 1.5px solid rgba(19, 15, 10, 0.22);
-  background: #fff;
-  color: #fff;
+  background: var(--card);
+  color: var(--on-accent);
   transition: all 0.18s ease;
 }
 
@@ -2515,7 +2521,7 @@ p:last-child {
 }
 
 .summary-card {
-  background: #fff;
+  background: var(--card);
   border: 1px solid var(--line);
   border-radius: 26px;
   padding: 26px;
@@ -2585,7 +2591,7 @@ p:last-child {
   text-align: center;
   padding: 56px 30px;
   border-radius: 30px;
-  background: #fff;
+  background: var(--card);
   border: 1px solid var(--line);
   box-shadow: var(--shadow-sm);
 }
@@ -2680,7 +2686,7 @@ p:last-child {
 }
 
 .modal-lead {
-  color: #4a4137;
+  color: var(--text);
   font-size: 0.97rem;
   line-height: 1.7;
 }
@@ -2703,7 +2709,7 @@ p:last-child {
   border-radius: 18px;
   overflow: hidden;
   border: 1px solid var(--line);
-  background: #ece3d6;
+  background: var(--ink-3);
   aspect-ratio: 4 / 3;
 }
 
@@ -2720,7 +2726,7 @@ p:last-child {
   margin: 22px 0 0;
   padding: 16px;
   border-radius: 14px;
-  background: #fff;
+  background: var(--card);
   border: 1px solid var(--line);
 }
 
@@ -2745,7 +2751,7 @@ p:last-child {
   gap: 14px;
   padding: 14px 16px;
   border-radius: 14px;
-  background: #fff;
+  background: var(--card);
   border: 1px solid var(--line);
   margin-bottom: 16px;
 }
@@ -2771,7 +2777,7 @@ p:last-child {
 
 .modal-success p {
   margin: 14px 0 6px;
-  color: #4a4137;
+  color: var(--text);
 }
 
 .modal-success .btn {
@@ -2789,9 +2795,9 @@ p:last-child {
   padding: 14px 16px;
   margin-bottom: 24px;
   border-radius: 14px;
-  border: 1px solid #f3d3ce;
-  background: #fdf0ee;
-  color: #8a2a1e;
+  border: 1px solid var(--danger);
+  background: var(--tint-danger);
+  color: var(--danger);
   font-size: 0.9rem;
 }
 
@@ -2812,7 +2818,7 @@ p:last-child {
 .skeleton-card {
   padding: 22px;
   border-radius: 20px;
-  background: #fff;
+  background: var(--card);
   border: 1px solid var(--line);
   display: flex;
   flex-direction: column;
@@ -2824,7 +2830,7 @@ p:last-child {
   display: block;
   height: 12px;
   border-radius: 6px;
-  background: linear-gradient(90deg, #f1e9dd, #f8f2e9, #f1e9dd);
+  background: linear-gradient(90deg, var(--paper-2), var(--paper-2), var(--paper-2));
   background-size: 200% 100%;
   animation: shimmer 1.4s ease infinite;
 }
@@ -2857,7 +2863,7 @@ p:last-child {
   display: grid;
   place-items: center;
   background: var(--ink);
-  color: #fdf8f0;
+  color: var(--on-ink);
   padding: 140px 0 90px;
   overflow: hidden;
 }
@@ -2895,7 +2901,7 @@ p:last-child {
   top: 0;
   height: 100vh;
   overflow: hidden;
-  background: radial-gradient(ellipse at 50% 40%, #1a130c, var(--ink) 70%);
+  background: radial-gradient(ellipse at 50% 40%, var(--ink), var(--ink) 70%);
 }
 
 .scroll-world-sticky canvas {
@@ -2917,7 +2923,7 @@ p:last-child {
   left: clamp(24px, 7vw, 80px);
   bottom: clamp(110px, 16vh, 170px);
   max-width: 460px;
-  color: #fdf8f0;
+  color: var(--on-ink);
 }
 
 .scroll-world-copy .eyebrow {
@@ -2927,7 +2933,7 @@ p:last-child {
 .scroll-world-title {
   font-size: clamp(2rem, 4.2vw, 3.2rem);
   margin: 12px 0 14px;
-  color: #fff;
+  color: var(--on-accent);
 }
 
 .scroll-world-copy p {
@@ -2949,7 +2955,7 @@ p:last-child {
 .scroll-world-progress span {
   display: block;
   height: 100%;
-  background: linear-gradient(90deg, #ffb45c, var(--orange));
+  background: linear-gradient(90deg, var(--orange-2), var(--orange));
   transform-origin: left;
 }
 
@@ -3245,9 +3251,9 @@ p:last-child {
    Dark theme overrides
    ========================================================= */
 html[data-theme="dark"] {
-  --ink: #fbf8f3;
-  --ink-2: #f4eee4;
-  --ink-3: #ece3d6;
+  --ink: #0d0b09;
+  --ink-2: #14100c;
+  --ink-3: #1e1812;
   --paper: #0d0b09;
   --paper-2: #14100c;
   --card: #1e1812;
@@ -3257,6 +3263,12 @@ html[data-theme="dark"] {
   --line: rgba(255, 255, 255, 0.08);
   --line-strong: rgba(255, 255, 255, 0.16);
   --cream: #2a221a;
+  --tint-orange: #2a1f12;
+  --tint-danger: #2a1a18;
+  --on-ink: #fdf8f0;
+  --on-accent: #ffffff;
+  --success: #4ade80;
+  --danger: #f87171;
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4), 0 14px 34px -24px rgba(0, 0, 0, 0.6);
   --shadow-md: 0 30px 70px -40px rgba(0, 0, 0, 0.7);
 }
