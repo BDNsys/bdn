@@ -35,7 +35,10 @@ class AdminProjectSerializer(serializers.ModelSerializer):
 class AdminPersonnelSerializer(serializers.ModelSerializer):
     class Meta:
         model = Personnel
-        fields = ["id", "name", "position", "location", "image"]
+        fields = [
+            "id", "name", "position", "location", "image",
+            "facebook", "instagram", "linkedin",
+        ]
 
 
 class AdminTestimonialSerializer(serializers.ModelSerializer):

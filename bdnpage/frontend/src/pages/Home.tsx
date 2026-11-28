@@ -5,6 +5,9 @@ import {
   ArrowRight,
   ArrowUpRight,
   Code2,
+  Facebook,
+  Instagram,
+  Linkedin,
   Megaphone,
   PenTool,
   Quote,
@@ -463,7 +466,7 @@ export function Home() {
           </div>
         </section>
 
-        <section className="section" id="team">
+        <section className="section team-section" id="team">
           <div className="container">
             <SectionHeading
               kicker="Here we are"
@@ -476,28 +479,53 @@ export function Home() {
 
             {feed && (
               <div className="team-grid">
-                {feed.personnel.map((person, index) => (
-                  <Reveal key={person.id} delay={index * 0.08}>
-                    <article className="team-card">
-                      <div className="team-photo">
-                        {person.image ? (
-                          <img src={person.image} alt={person.name} loading="lazy" />
-                        ) : (
-                          <span className="avatar-fallback">
-                            {person.name
-                              .split(" ")
-                              .map((part) => part[0])
-                              .join("")
-                              .slice(0, 2)}
-                          </span>
-                        )}
-                      </div>
-                      <h3>{person.name}</h3>
-                      <p className="team-role">{person.position}</p>
-                      <p className="team-location">{person.location}</p>
-                    </article>
-                  </Reveal>
-                ))}
+                {feed.personnel.map((person, index) => {
+                  const socials = [
+                    { key: "facebook", href: person.facebook, label: "Facebook", Icon: Facebook },
+                    { key: "instagram", href: person.instagram, label: "Instagram", Icon: Instagram },
+                    { key: "linkedin", href: person.linkedin, label: "LinkedIn", Icon: Linkedin },
+                  ].filter((social) => Boolean(social.href));
+
+                  return (
+                    <Reveal key={person.id} delay={index * 0.08}>
+                      <article className="team-card team-card--glass">
+                        <div className="team-photo">
+                          {person.image ? (
+                            <img src={person.image} alt={person.name} loading="lazy" />
+                          ) : (
+                            <span className="avatar-fallback">
+                              {person.name
+                                .split(" ")
+                                .map((part) => part[0])
+                                .join("")
+                                .slice(0, 2)}
+                            </span>
+                          )}
+                          {socials.length > 0 && (
+                            <div className="team-socials">
+                              {socials.map(({ key, href, label, Icon }) => (
+                                <a
+                                  key={key}
+                                  href={href}
+                                  target="_blank"
+                                  rel="noreferrer"
+                                  className="team-social"
+                                  aria-label={`${person.name} on ${label}`}
+                                  title={label}
+                                >
+                                  <Icon size={15} />
+                                </a>
+                              ))}
+                            </div>
+                          )}
+                        </div>
+                        <h3>{person.name}</h3>
+                        <p className="team-role">{person.position}</p>
+                        <p className="team-location">{person.location}</p>
+                      </article>
+                    </Reveal>
+                  );
+                })}
               </div>
             )}
           </div>

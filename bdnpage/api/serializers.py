@@ -110,7 +110,16 @@ class PersonnelSerializer(ImageURLMixin, serializers.ModelSerializer):
 
     class Meta:
         model = Personnel
-        fields = ["id", "name", "position", "location", "image"]
+        fields = [
+            "id",
+            "name",
+            "position",
+            "location",
+            "image",
+            "facebook",
+            "instagram",
+            "linkedin",
+        ]
 
     def get_image(self, obj):
         return self.image_url(obj)

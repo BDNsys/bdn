@@ -80,6 +80,9 @@ export const resources: Record<string, ResourceConfig> = {
       { name: "position", label: "Position", type: "text", required: true },
       { name: "location", label: "Location", type: "text" },
       { name: "image", label: "Image", type: "image" },
+      { name: "facebook", label: "Facebook URL", type: "url" },
+      { name: "instagram", label: "Instagram URL", type: "url" },
+      { name: "linkedin", label: "LinkedIn URL", type: "url" },
     ],
   },
   vacancies: {
