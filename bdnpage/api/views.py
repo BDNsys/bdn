@@ -1,5 +1,6 @@
 from django.contrib.auth.models import User
 from django.db import transaction
+from django.db.models import Q
 from django.shortcuts import get_object_or_404
 from rest_framework import status
 from rest_framework.permissions import AllowAny
@@ -199,3 +200,104 @@ class CustomOrderCreateView(PublicAPIView):
             },
             status=status.HTTP_201_CREATED,
         )
+
+
+class SearchView(PublicAPIView):
+    """Full-text-ish search across the public content."""
+
+    def get(self, request):
+        query = (request.query_params.get("q") or "").strip()
+        if not query:
+            return Response({"query": "", "results": []})
+
+        def media_url(obj):
+            image = getattr(obj, "image", None)
+            if not image:
+                return None
+            try:
+                url = image.url
+            except ValueError:
+                return None
+            return request.build_absolute_uri(url)
+
+        results = []
+
+        for project in Project.objects.filter(
+            Q(title__icontains=query) | Q(description__icontains=query)
+        ).select_related("category")[:20]:
+            results.append(
+                {
+                    "type": "project",
+                    "id": project.id,
+                    "title": project.title,
+                    "subtitle": project.category.name if project.category else "Project",
+                    "description": project.description,
+                    "image": media_url(project),
+                    "url": f"/projects",
+                }
+            )
+
+        for package in Package.objects.filter(
+            Q(name__icontains=query) | Q(description__icontains=query)
+        ).prefetch_related("features__category")[:20]:
+            results.append(
+                {
+                    "type": "package",
+                    "id": package.id,
+                    "title": package.name,
+                    "subtitle": "Package",
+                    "description": package.description,
+                    "image": media_url(package),
+                    "url": "/#packages",
+                }
+            )
+
+        for vacancy in Vacancy.objects.filter(
+            Q(title__icontains=query)
+            | Q(description__icontains=query)
+            | Q(location__icontains=query)
+            | Q(company__icontains=query)
+        )[:20]:
+            results.append(
+                {
+                    "type": "vacancy",
+                    "id": vacancy.id,
+                    "title": vacancy.title,
+                    "subtitle": f"{vacancy.company} - {vacancy.location}",
+                    "description": vacancy.description,
+                    "image": None,
+                    "url": "/careers",
+                }
+            )
+
+        for person in Personnel.objects.filter(
+            Q(name__icontains=query) | Q(position__icontains=query) | Q(location__icontains=query)
+        )[:20]:
+            results.append(
+                {
+                    "type": "person",
+                    "id": person.id,
+                    "title": person.name,
+                    "subtitle": person.position,
+                    "description": person.location,
+                    "image": media_url(person),
+                    "url": "/about",
+                }
+            )
+
+        for testimonial in Testimonials.objects.filter(
+            Q(person__icontains=query) | Q(testimonial__icontains=query)
+        )[:20]:
+            results.append(
+                {
+                    "type": "testimonial",
+                    "id": testimonial.id,
+                    "title": testimonial.person,
+                    "subtitle": testimonial.position,
+                    "description": testimonial.testimonial,
+                    "image": media_url(testimonial),
+                    "url": "/",
+                }
+            )
+
+        return Response({"query": query, "results": results})

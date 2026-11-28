@@ -5,9 +5,11 @@ import { About } from "./pages/About";
 import { Projects } from "./pages/Projects";
 import { Careers } from "./pages/Careers";
 import { Customize } from "./pages/Customize";
+import { Search } from "./pages/Search";
 import { NotFound } from "./pages/NotFound";
 import { ScrollProgress } from "./components/ScrollProgress";
 import { Preloader } from "./components/Preloader";
+import { ThemeProvider } from "./components/ThemeProvider";
 
 const titles: Record<string, string> = {
   "/": "BDN — Digital Solutions Studio",
@@ -53,7 +55,8 @@ function ScrollManager() {
 
 export default function App() {
   return (
-    <BrowserRouter>
+    <ThemeProvider>
+      <BrowserRouter>
       <Preloader />
       <ScrollProgress />
       <ScrollManager />
@@ -63,8 +66,10 @@ export default function App() {
         <Route path="/projects" element={<Projects />} />
         <Route path="/careers" element={<Careers />} />
         <Route path="/customize" element={<Customize />} />
+        <Route path="/search" element={<Search />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
     </BrowserRouter>
+    </ThemeProvider>
   );
 }
