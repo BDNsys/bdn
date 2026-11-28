@@ -1,0 +1,160 @@
+export type FieldType =
+  | "text"
+  | "textarea"
+  | "number"
+  | "email"
+  | "url"
+  | "date"
+  | "boolean"
+  | "select"
+  | "image"
+  | "multiselect";
+
+export type FieldConfig = {
+  name: string;
+  label: string;
+  type: FieldType;
+  required?: boolean;
+  options?: { value: string; label: string }[];
+  help?: string;
+};
+
+export type ResourceConfig = {
+  key: string;
+  title: string;
+  endpoint: string;
+  fields: FieldConfig[];
+  columns: string[];
+  titleField: string;
+};
+
+export const resources: Record<string, ResourceConfig> = {
+  packages: {
+    key: "packages",
+    title: "Packages",
+    endpoint: "packages",
+    titleField: "name",
+    columns: ["name", "most_pop", "added_date"],
+    fields: [
+      { name: "name", label: "Name", type: "text", required: true },
+      { name: "description", label: "Description", type: "textarea" },
+      { name: "image", label: "Image", type: "image" },
+      { name: "most_pop", label: "Most popular", type: "boolean" },
+      { name: "features", label: "Features (comma IDs)", type: "text", help: "Comma-separated feature IDs" },
+    ],
+  },
+  projects: {
+    key: "projects",
+    title: "Projects",
+    endpoint: "projects",
+    titleField: "title",
+    columns: ["title", "category", "date", "added_date"],
+    fields: [
+      { name: "title", label: "Title", type: "text", required: true },
+      { name: "description", label: "Description", type: "textarea" },
+      { name: "image", label: "Image", type: "image" },
+      { name: "link", label: "Link", type: "url" },
+      { name: "category", label: "Category ID", type: "number" },
+      { name: "date", label: "Date", type: "text" },
+    ],
+  },
+  personnel: {
+    key: "personnel",
+    title: "Team",
+    endpoint: "personnel",
+    titleField: "name",
+    columns: ["name", "position", "location"],
+    fields: [
+      { name: "name", label: "Name", type: "text", required: true },
+      { name: "position", label: "Position", type: "text", required: true },
+      { name: "location", label: "Location", type: "text" },
+      { name: "image", label: "Image", type: "image" },
+    ],
+  },
+  vacancies: {
+    key: "vacancies",
+    title: "Vacancies",
+    endpoint: "vacancies",
+    titleField: "title",
+    columns: ["title", "company", "location", "job_type", "application_deadline"],
+    fields: [
+      { name: "title", label: "Title", type: "text", required: true },
+      { name: "description", label: "Description", type: "textarea" },
+      { name: "location", label: "Location", type: "text" },
+      { name: "company", label: "Company", type: "text" },
+      { name: "salary", label: "Salary", type: "text" },
+      { name: "job_type", label: "Job type", type: "text" },
+      { name: "application_deadline", label: "Deadline", type: "date" },
+    ],
+  },
+  testimonials: {
+    key: "testimonials",
+    title: "Testimonials",
+    endpoint: "testimonials",
+    titleField: "person",
+    columns: ["person", "position", "added_date"],
+    fields: [
+      { name: "person", label: "Person", type: "text", required: true },
+      { name: "position", label: "Position", type: "text" },
+      { name: "testimonial", label: "Testimonial", type: "textarea" },
+      { name: "image", label: "Image", type: "image" },
+    ],
+  },
+  categories: {
+    key: "categories",
+    title: "Categories",
+    endpoint: "categories",
+    titleField: "name",
+    columns: ["name", "description"],
+    fields: [
+      { name: "name", label: "Name", type: "text", required: true },
+      { name: "description", label: "Description", type: "textarea" },
+      { name: "image", label: "Image", type: "image" },
+    ],
+  },
+  features: {
+    key: "features",
+    title: "Features",
+    endpoint: "features",
+    titleField: "name",
+    columns: ["name", "category", "price"],
+    fields: [
+      { name: "name", label: "Name", type: "text", required: true },
+      { name: "description", label: "Description", type: "textarea" },
+      { name: "price", label: "Price", type: "number" },
+      { name: "category", label: "Category ID", type: "number" },
+    ],
+  },
+  comments: {
+    key: "comments",
+    title: "Comments",
+    endpoint: "comments",
+    titleField: "name",
+    columns: ["name", "email", "phone", "added_date"],
+    fields: [],
+  },
+  subscribers: {
+    key: "subscribers",
+    title: "Subscribers",
+    endpoint: "subscribers",
+    titleField: "email",
+    columns: ["email", "added_date"],
+    fields: [],
+  },
+  orders: {
+    key: "orders",
+    title: "Orders",
+    endpoint: "orders",
+    titleField: "name",
+    columns: ["id", "name", "company", "phone", "email", "package", "added_date"],
+    fields: [],
+  },
+  notifications: {
+    key: "notifications",
+    title: "Notifications",
+    endpoint: "notifications",
+    titleField: "message",
+    columns: ["user", "order", "message", "is_read", "created_at"],
+    fields: [{ name: "is_read", label: "Read", type: "boolean" }],
+  },
+};

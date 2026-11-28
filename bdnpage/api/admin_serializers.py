@@ -1,0 +1,81 @@
+from rest_framework import serializers
+
+from contactUs.models import Comment, Subscriber
+from package.models import Category, Custom, Feature, Notification, Order, Package
+from personnel.models import Personnel
+from project.models import Project
+from testimonial.models import Testimonials
+from vacancy.models import Vacancy
+
+
+class AdminCategorySerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Category
+        fields = ["id", "name", "description", "image"]
+
+
+class AdminFeatureSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Feature
+        fields = ["id", "name", "description", "price", "category"]
+
+
+class AdminPackageSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Package
+        fields = ["id", "name", "description", "image", "most_pop", "features"]
+
+
+class AdminProjectSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Project
+        fields = ["id", "title", "description", "link", "image", "category", "date"]
+
+
+class AdminPersonnelSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Personnel
+        fields = ["id", "name", "position", "location", "image"]
+
+
+class AdminTestimonialSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Testimonials
+        fields = ["id", "person", "position", "testimonial", "image"]
+
+
+class AdminVacancySerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Vacancy
+        fields = [
+            "id", "title", "description", "location", "company",
+            "salary", "job_type", "application_deadline",
+        ]
+
+
+class AdminCommentSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Comment
+        fields = "__all__"
+        read_only_fields = ["added_date"]
+
+
+class AdminSubscriberSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Subscriber
+        fields = "__all__"
+        read_only_fields = ["added_date"]
+
+
+class AdminOrderSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Order
+        fields = "__all__"
+        read_only_fields = ["added_date"]
+
+
+class AdminNotificationSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Notification
+        fields = "__all__"
+        read_only_fields = ["created_at"]

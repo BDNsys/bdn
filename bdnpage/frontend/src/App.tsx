@@ -6,6 +6,10 @@ import { Projects } from "./pages/Projects";
 import { Careers } from "./pages/Careers";
 import { Customize } from "./pages/Customize";
 import { Search } from "./pages/Search";
+import { AdminLogin } from "./pages/admin/Login";
+import { AdminLayout } from "./components/admin/AdminLayout";
+import { AdminDashboard } from "./pages/admin/Dashboard";
+import { AdminResource } from "./pages/admin/Resource";
 import { NotFound } from "./pages/NotFound";
 import { ScrollProgress } from "./components/ScrollProgress";
 import { Preloader } from "./components/Preloader";
@@ -65,6 +69,11 @@ export default function App() {
         <Route path="/careers" element={<Careers />} />
         <Route path="/customize" element={<Customize />} />
         <Route path="/search" element={<Search />} />
+        <Route path="/dashboard/login" element={<AdminLogin />} />
+        <Route path="/dashboard" element={<AdminLayout />}>
+          <Route index element={<AdminDashboard />} />
+          <Route path=":resource" element={<AdminResource />} />
+        </Route>
         <Route path="*" element={<NotFound />} />
       </Routes>
     </BrowserRouter>

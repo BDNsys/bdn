@@ -32,7 +32,7 @@ urlpatterns = [
     # React router routes. Both slash variants resolve to the same app shell.
     path('about', views.spa, name="about"),
     path('about/', views.spa),
-    re_path(r'^(?:projects|careers|customize)/?$', views.spa, name="spa_routes"),
+    re_path(r'^(?:projects|careers|customize|dashboard)(?:/.*)?$', views.spa, name="spa_routes"),
     path('contactUs/', include(('contactUs.urls', 'contactUs'))),
     path('testimonials/', include(('testimonial.urls', 'testimonial'))),
     path('package/', include(('package.urls', 'package'))),
