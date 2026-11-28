@@ -1,6 +1,6 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useParams } from "react-router-dom";
-import { Plus, Pencil, Trash2, X, Save } from "lucide-react";
+import { Plus, Pencil, Trash2, X, Save, Search, ChevronLeft, ChevronRight } from "lucide-react";
 import { adminApi } from "../../lib/adminApi";
 import { resources, type FieldConfig, type ResourceConfig } from "./resourceConfigs";
 
@@ -19,7 +19,7 @@ function toForm(config: ResourceConfig, row: any): Record<string, any> {
   for (const f of config.fields) {
     if (row[f.name] !== undefined && row[f.name] !== null) {
       if (f.type === "boolean") o[f.name] = !!row[f.name];
-      else if (f.type === "multiselect" || f.name === "features") {
+      else if (f.name === "features") {
         o[f.name] = Array.isArray(row[f.name]) ? row[f.name].join(",") : row[f.name];
       } else o[f.name] = row[f.name];
     }
@@ -48,16 +48,21 @@ function buildFormData(config: ResourceConfig, form: Record<string, any>, files:
   return fd;
 }
 
+const PAGE_SIZE = 8;
+
 export function AdminResource() {
   const { resource } = useParams();
   const config = resource ? resources[resource] : undefined;
   const [rows, setRows] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [toast, setToast] = useState<string | null>(null);
   const [modal, setModal] = useState<{ mode: "create" | "edit"; row?: any } | null>(null);
   const [form, setForm] = useState<Record<string, any>>({});
   const [files, setFiles] = useState<Record<string, File | null>>({});
   const [saving, setSaving] = useState(false);
+  const [query, setQuery] = useState("");
+  const [page, setPage] = useState(1);
 
   const load = async () => {
     if (!config) return;
@@ -77,6 +82,8 @@ export function AdminResource() {
     if (config) {
       setForm(emptyForm(config));
       setFiles({});
+      setQuery("");
+      setPage(1);
       load();
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -86,17 +93,30 @@ export function AdminResource() {
     return <div className="admin-page"><h1>Unknown resource</h1></div>;
   }
 
-  const canCreate = config.fields.length > 0;
-  const canEdit = config.fields.length > 0;
+  const cfg = config as ResourceConfig;
+  const canCreate = cfg.fields.length > 0;
+  const canEdit = cfg.fields.length > 0;
+
+  const filtered = useMemo(() => {
+    if (!query.trim()) return rows;
+    const q = query.toLowerCase();
+    return rows.filter((r) =>
+      cfg.columns.some((c) => String(r[c] ?? "").toLowerCase().includes(q)),
+    );
+  }, [rows, query, cfg.columns]);
+
+  const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+  const currentPage = Math.min(page, totalPages);
+  const pageRows = filtered.slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE);
 
   function openCreate() {
-    setForm(emptyForm(config!));
+    setForm(emptyForm(cfg));
     setFiles({});
     setModal({ mode: "create" });
   }
 
   function openEdit(row: any) {
-    setForm(toForm(config!, row));
+    setForm(toForm(cfg, row));
     setFiles({});
     setModal({ mode: "edit", row });
   }
@@ -105,11 +125,13 @@ export function AdminResource() {
     setSaving(true);
     setError(null);
     try {
-      const fd = buildFormData(config!, form, files);
+      const fd = buildFormData(cfg, form, files);
       if (modal?.mode === "create") {
-        await adminApi.create(config!.endpoint, fd);
+        await adminApi.create(cfg.endpoint, fd);
+        setToast("Created successfully.");
       } else if (modal?.row) {
-        await adminApi.update(config!.endpoint, modal.row.id, fd);
+        await adminApi.update(cfg.endpoint, modal.row.id, fd);
+        setToast("Updated successfully.");
       }
       setModal(null);
       await load();
@@ -121,87 +143,45 @@ export function AdminResource() {
   }
 
   async function remove(row: any) {
-    if (!confirm(`Delete "${row[config!.titleField]}"?`)) return;
+    if (!confirm(`Delete "${row[cfg.titleField]}"?`)) return;
     try {
-      await adminApi.remove(config!.endpoint, row.id);
+      await adminApi.remove(cfg.endpoint, row.id);
+      setToast("Deleted.");
       await load();
     } catch (e) {
       setError(e instanceof Error ? e.message : "Delete failed.");
     }
   }
 
+  useEffect(() => {
+    if (!toast) return;
+    const t = window.setTimeout(() => setToast(null), 2500);
+    return () => window.clearTimeout(t);
+  }, [toast]);
+
   function renderField(f: FieldConfig) {
     const val = form[f.name];
     const set = (v: any) => setForm((prev) => ({ ...prev, [f.name]: v }));
     switch (f.type) {
       case "textarea":
-        return (
-          <textarea
-            value={val ?? ""}
-            onChange={(e) => set(e.target.value)}
-            required={f.required}
-            rows={4}
-          />
-        );
+        return <textarea value={val ?? ""} onChange={(e) => set(e.target.value)} required={f.required} rows={4} />;
       case "boolean":
-        return (
-          <input
-            type="checkbox"
-            checked={!!val}
-            onChange={(e) => set(e.target.checked)}
-          />
-        );
+        return <input type="checkbox" checked={!!val} onChange={(e) => set(e.target.checked)} />;
       case "number":
-        return (
-          <input
-            type="number"
-            value={val ?? ""}
-            onChange={(e) => set(e.target.value)}
-            required={f.required}
-          />
-        );
+        return <input type="number" value={val ?? ""} onChange={(e) => set(e.target.value)} required={f.required} />;
       case "date":
-        return (
-          <input
-            type="date"
-            value={val ?? ""}
-            onChange={(e) => set(e.target.value)}
-            required={f.required}
-          />
-        );
+        return <input type="date" value={val ?? ""} onChange={(e) => set(e.target.value)} required={f.required} />;
       case "email":
-        return (
-          <input
-            type="email"
-            value={val ?? ""}
-            onChange={(e) => set(e.target.value)}
-            required={f.required}
-          />
-        );
+        return <input type="email" value={val ?? ""} onChange={(e) => set(e.target.value)} required={f.required} />;
       case "url":
-        return (
-          <input
-            type="url"
-            value={val ?? ""}
-            onChange={(e) => set(e.target.value)}
-            required={f.required}
-          />
-        );
+        return <input type="url" value={val ?? ""} onChange={(e) => set(e.target.value)} required={f.required} />;
       case "image":
         return (
           <div>
             {modal?.row?.[f.name] && (
-              <img
-                src={modal.row[f.name]}
-                alt=""
-                style={{ height: 60, borderRadius: 8, marginBottom: 6 }}
-              />
+              <img src={modal.row[f.name]} alt="" style={{ height: 60, borderRadius: 8, marginBottom: 6 }} />
             )}
-            <input
-              type="file"
-              accept="image/*"
-              onChange={(e) => setFiles((prev) => ({ ...prev, [f.name]: e.target.files?.[0] || null }))}
-            />
+            <input type="file" accept="image/*" onChange={(e) => setFiles((prev) => ({ ...prev, [f.name]: e.target.files?.[0] || null }))} />
           </div>
         );
       case "select":
@@ -216,87 +196,110 @@ export function AdminResource() {
           </select>
         );
       default:
-        return (
-          <input
-            type="text"
-            value={val ?? ""}
-            onChange={(e) => set(e.target.value)}
-            required={f.required}
-          />
-        );
+        return <input type="text" value={val ?? ""} onChange={(e) => set(e.target.value)} required={f.required} />;
     }
   }
 
   return (
     <div className="admin-page">
+      {toast && <div className="admin-toast">{toast}</div>}
       <div className="admin-page-head">
         <div>
-          <h1>{config.title}</h1>
-          <p>Manage {config.title.toLowerCase()}.</p>
+          <h1>{cfg.title}</h1>
+          <p>Manage {cfg.title.toLowerCase()}.</p>
         </div>
-        {canCreate && (
-          <button type="button" className="btn btn-primary" onClick={openCreate}>
-            <Plus size={16} /> New
-          </button>
-        )}
+        <div style={{ display: "flex", gap: 10, alignItems: "center" }}>
+          <div className="admin-search">
+            <Search size={15} />
+            <input
+              type="text"
+              placeholder="Search…"
+              value={query}
+              onChange={(e) => {
+                setQuery(e.target.value);
+                setPage(1);
+              }}
+            />
+          </div>
+          {canCreate && (
+            <button type="button" className="btn btn-primary" onClick={openCreate}>
+              <Plus size={16} /> New
+            </button>
+          )}
+        </div>
       </div>
       {error && <div className="admin-error">{error}</div>}
       {loading ? (
         <div className="admin-loading">Loading…</div>
       ) : (
-        <div className="admin-table-wrap">
-          <table className="admin-table">
-            <thead>
-              <tr>
-                {config.columns.map((c) => (
-                  <th key={c}>{c}</th>
-                ))}
-                <th>Actions</th>
-              </tr>
-            </thead>
-            <tbody>
-              {rows.map((row) => (
-                <tr key={row.id}>
-                  {config.columns.map((c) => (
-                    <td key={c}>
-                      {typeof row[c] === "boolean" ? (row[c] ? "Yes" : "No") : String(row[c] ?? "—")}
-                    </td>
-                  ))}
-                  <td className="admin-actions-cell">
-                    {canEdit && (
-                      <button type="button" onClick={() => openEdit(row)} title="Edit">
-                        <Pencil size={15} />
-                      </button>
-                    )}
-                    <button type="button" onClick={() => remove(row)} title="Delete">
-                      <Trash2 size={15} />
-                    </button>
-                  </td>
-                </tr>
-              ))}
-              {rows.length === 0 && (
+        <>
+          <div className="admin-table-wrap">
+            <table className="admin-table">
+              <thead>
                 <tr>
-                  <td colSpan={config.columns.length + 1} className="admin-empty">
-                    No records yet.
-                  </td>
+                  {cfg.columns.map((c) => (
+                    <th key={c}>{c.replace(/_/g, " ")}</th>
+                  ))}
+                  <th>Actions</th>
                 </tr>
-              )}
-            </tbody>
-          </table>
-        </div>
+              </thead>
+              <tbody>
+                {pageRows.map((row) => (
+                  <tr key={row.id}>
+                    {cfg.columns.map((c) => (
+                      <td key={c}>
+                        {typeof row[c] === "boolean" ? (row[c] ? "Yes" : "No") : String(row[c] ?? "—")}
+                      </td>
+                    ))}
+                    <td className="admin-actions-cell">
+                      {canEdit && (
+                        <button type="button" onClick={() => openEdit(row)} title="Edit">
+                          <Pencil size={15} />
+                        </button>
+                      )}
+                      <button type="button" onClick={() => remove(row)} title="Delete">
+                        <Trash2 size={15} />
+                      </button>
+                    </td>
+                  </tr>
+                ))}
+                {pageRows.length === 0 && (
+                  <tr>
+                    <td colSpan={cfg.columns.length + 1} className="admin-empty">
+                      {query ? "No matches." : "No records yet."}
+                    </td>
+                  </tr>
+                )}
+              </tbody>
+            </table>
+          </div>
+          {totalPages > 1 && (
+            <div className="admin-pagination">
+              <button type="button" disabled={currentPage <= 1} onClick={() => setPage((p) => Math.max(1, p - 1))}>
+                <ChevronLeft size={16} />
+              </button>
+              <span>
+                Page {currentPage} of {totalPages}
+              </span>
+              <button type="button" disabled={currentPage >= totalPages} onClick={() => setPage((p) => Math.min(totalPages, p + 1))}>
+                <ChevronRight size={16} />
+              </button>
+            </div>
+          )}
+        </>
       )}
 
       {modal && (
         <div className="admin-modal-backdrop" onClick={() => setModal(null)}>
           <div className="admin-modal" onClick={(e) => e.stopPropagation()}>
             <div className="admin-modal-head">
-              <h2>{modal.mode === "create" ? `New ${config.title}` : `Edit ${config.title}`}</h2>
+              <h2>{modal.mode === "create" ? `New ${cfg.title}` : `Edit ${cfg.title}`}</h2>
               <button type="button" onClick={() => setModal(null)}>
                 <X size={18} />
               </button>
             </div>
             <div className="admin-modal-body">
-              {config.fields.map((f) => (
+              {cfg.fields.map((f) => (
                 <div className="admin-field" key={f.name}>
                   <label>
                     {f.label}

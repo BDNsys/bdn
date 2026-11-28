@@ -2,18 +2,22 @@ import { NavLink, Outlet, useNavigate } from "react-router-dom";
 import {
   BarChart3,
   Boxes,
+  ChevronLeft,
+  ChevronRight,
   FileText,
   FolderKanban,
-  Image as ImageIcon,
+  ImageIcon,
   LayoutDashboard,
   LogOut,
   Megaphone,
   MessageSquare,
   Package,
+  Search,
   Settings,
   ShoppingBag,
   Users,
 } from "lucide-react";
+import { useState } from "react";
 import { getAdminToken, setAdminToken } from "../../lib/adminApi";
 
 const navItems = [
@@ -33,6 +37,7 @@ const navItems = [
 
 export function AdminLayout() {
   const navigate = useNavigate();
+  const [collapsed, setCollapsed] = useState(false);
 
   function logout() {
     setAdminToken(null);
@@ -45,14 +50,24 @@ export function AdminLayout() {
   }
 
   return (
-    <div className="admin-shell">
+    <div className={`admin-shell ${collapsed ? "is-collapsed" : ""}`}>
       <aside className="admin-sidebar">
         <div className="admin-brand">
           <div className="admin-brand-mark">BDN</div>
-          <div>
-            <div className="admin-brand-title">Admin</div>
-            <div className="admin-brand-sub">Studio dashboard</div>
-          </div>
+          {!collapsed && (
+            <div>
+              <div className="admin-brand-title">Admin</div>
+              <div className="admin-brand-sub">Studio dashboard</div>
+            </div>
+          )}
+          <button
+            type="button"
+            className="admin-collapse"
+            onClick={() => setCollapsed((v) => !v)}
+            aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
+          >
+            {collapsed ? <ChevronRight size={16} /> : <ChevronLeft size={16} />}
+          </button>
         </div>
         <nav className="admin-nav">
           {navItems.map((item) => {
@@ -65,20 +80,36 @@ export function AdminLayout() {
                 className={({ isActive }) =>
                   `admin-nav-link ${isActive ? "is-active" : ""}`
                 }
+                title={collapsed ? item.label : undefined}
               >
                 <Icon size={18} />
-                <span>{item.label}</span>
+                {!collapsed && <span>{item.label}</span>}
               </NavLink>
             );
           })}
         </nav>
-        <button type="button" className="admin-logout" onClick={logout}>
-          <LogOut size={16} /> Sign out
+        <button type="button" className="admin-logout" onClick={logout} title="Sign out">
+          <LogOut size={16} /> {!collapsed && "Sign out"}
         </button>
       </aside>
-      <main className="admin-main">
-        <Outlet />
-      </main>
+      <div className="admin-main-wrap">
+        <header className="admin-topbar">
+          <div className="admin-topbar-search">
+            <Search size={16} />
+            <input type="text" placeholder="Search…" disabled />
+          </div>
+          <div className="admin-topbar-user">
+            <div className="admin-avatar">A</div>
+            <div className="admin-user-meta">
+              <div className="admin-user-name">admin</div>
+              <div className="admin-user-role">Superadmin</div>
+            </div>
+          </div>
+        </header>
+        <main className="admin-main">
+          <Outlet />
+        </main>
+      </div>
     </div>
   );
 }
