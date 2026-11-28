@@ -3,7 +3,6 @@ import { Link, useLocation } from "react-router-dom";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight, Search } from "lucide-react";
 import { Logo } from "./Logo";
-import { ThemeToggle } from "./ThemeToggle";
 
 const primaryLinks = [
   { label: "Home", to: "/" },
@@ -70,7 +69,6 @@ export function Navbar() {
         </nav>
 
         <div className="nav-actions">
-          <ThemeToggle />
           <Link to="/search" className="nav-search" aria-label="Search" style={{ display: "inline-flex", alignItems: "center", padding: "8px" }}>
             <Search size={18} />
           </Link>
