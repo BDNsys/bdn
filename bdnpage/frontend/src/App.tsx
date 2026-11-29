@@ -13,6 +13,7 @@ import { AdminResource } from "./pages/admin/Resource";
 import { NotFound } from "./pages/NotFound";
 import { ScrollProgress } from "./components/ScrollProgress";
 import { Preloader } from "./components/Preloader";
+import { CustomCursor } from "./components/CustomCursor";
 
 const titles: Record<string, string> = {
   "/": "BDN — Digital Solutions Studio",
@@ -61,6 +62,7 @@ export default function App() {
     <BrowserRouter>
       <Preloader />
       <ScrollProgress />
+      <CustomCursor />
       <ScrollManager />
       <Routes>
         <Route path="/" element={<Home />} />

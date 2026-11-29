@@ -4661,3 +4661,87 @@ p:last-child {
     transform: translate(-50%, 0);
   }
 }
+
+/* =========================================================
+   iOS-style circular cursor (public site)
+   ========================================================= */
+html.has-custom-cursor,
+html.has-custom-cursor body,
+html.has-custom-cursor * {
+  cursor: none !important;
+}
+
+html.has-custom-cursor input,
+html.has-custom-cursor textarea,
+html.has-custom-cursor select,
+html.has-custom-cursor [contenteditable="true"] {
+  cursor: text !important;
+}
+
+.custom-cursor {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483647;
+  pointer-events: none;
+}
+
+.custom-cursor__ring,
+.custom-cursor__dot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0;
+  will-change: transform;
+}
+
+.custom-cursor__ring {
+  width: 30px;
+  height: 30px;
+  margin: -15px 0 0 -15px;
+  border: 1px solid rgba(13, 11, 9, 0.32);
+  background: rgba(255, 255, 255, 0.22);
+  box-shadow:
+    0 6px 18px rgba(13, 11, 9, 0.16),
+    inset 0 1px 1px rgba(255, 255, 255, 0.65);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+  transition:
+    opacity 0.2s ease,
+    scale 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    background 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.custom-cursor__dot {
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 -3px;
+  background: var(--orange);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.75);
+  transition: opacity 0.2s ease;
+}
+
+.custom-cursor__ring.is-hovering {
+  scale: 1.7;
+  background: rgba(247, 148, 29, 0.16);
+  border-color: rgba(247, 148, 29, 0.85);
+}
+
+.custom-cursor__ring.is-pressed {
+  scale: 0.86;
+}
+
+.custom-cursor__ring.is-hidden,
+.custom-cursor__dot.is-hidden {
+  opacity: 0 !important;
+}
+
+@media (pointer: coarse), (hover: none) {
+  .custom-cursor { display: none; }
+
+  html.has-custom-cursor,
+  html.has-custom-cursor body,
+  html.has-custom-cursor * { cursor: auto !important; }
+}
