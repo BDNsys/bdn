@@ -14,6 +14,7 @@ import {
   Package,
   Search,
   Settings,
+  Share2,
   ShoppingBag,
   Users,
 } from "lucide-react";
@@ -22,6 +23,7 @@ import { getAdminToken, setAdminToken } from "../../lib/adminApi";
 
 const navItems = [
   { to: "/dashboard", label: "Dashboard", icon: LayoutDashboard, end: true },
+  { to: "/dashboard/social", label: "Social media", icon: Share2 },
   { to: "/dashboard/packages", label: "Packages", icon: Package },
   { to: "/dashboard/projects", label: "Projects", icon: FolderKanban },
   { to: "/dashboard/personnel", label: "Team", icon: Users },

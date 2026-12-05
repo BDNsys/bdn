@@ -10,10 +10,12 @@ import { AdminLogin } from "./pages/admin/Login";
 import { AdminLayout } from "./components/admin/AdminLayout";
 import { AdminDashboard } from "./pages/admin/Dashboard";
 import { AdminResource } from "./pages/admin/Resource";
+import { AdminSocial } from "./pages/admin/Social";
 import { NotFound } from "./pages/NotFound";
 import { ScrollProgress } from "./components/ScrollProgress";
 import { Preloader } from "./components/Preloader";
 import { CustomCursor } from "./components/CustomCursor";
+import { FloatingSocial } from "./components/FloatingSocial";
 
 const titles: Record<string, string> = {
   "/": "BDN — Digital Solutions Studio",
@@ -63,6 +65,7 @@ export default function App() {
       <Preloader />
       <ScrollProgress />
       <CustomCursor />
+      <FloatingSocial />
       <ScrollManager />
       <Routes>
         <Route path="/" element={<Home />} />
@@ -74,6 +77,7 @@ export default function App() {
         <Route path="/dashboard/login" element={<AdminLogin />} />
         <Route path="/dashboard" element={<AdminLayout />}>
           <Route index element={<AdminDashboard />} />
+          <Route path="social" element={<AdminSocial />} />
           <Route path=":resource" element={<AdminResource />} />
         </Route>
         <Route path="*" element={<NotFound />} />

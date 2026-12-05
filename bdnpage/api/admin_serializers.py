@@ -4,6 +4,7 @@ from contactUs.models import Comment, Subscriber
 from package.models import Category, Custom, Feature, Notification, Order, Package
 from personnel.models import Personnel
 from project.models import Project
+from social.models import SocialLink
 from testimonial.models import Testimonials
 from vacancy.models import Vacancy
 
@@ -82,3 +83,34 @@ class AdminNotificationSerializer(serializers.ModelSerializer):
         model = Notification
         fields = "__all__"
         read_only_fields = ["created_at"]
+
+
+class AdminSocialLinkSerializer(serializers.ModelSerializer):
+    platform_label = serializers.SerializerMethodField()
+    clicks = serializers.SerializerMethodField()
+    last_clicked = serializers.SerializerMethodField()
+
+    class Meta:
+        model = SocialLink
+        fields = [
+            "id",
+            "platform",
+            "platform_label",
+            "label",
+            "url",
+            "is_active",
+            "sort_order",
+            "clicks",
+            "last_clicked",
+            "created_at",
+        ]
+        read_only_fields = ["created_at"]
+
+    def get_platform_label(self, obj):
+        return obj.get_platform_display()
+
+    def get_clicks(self, obj):
+        return obj.clicks.count()
+
+    def get_last_clicked(self, obj):
+        return obj.clicks.order_by("-created_at").values_list("created_at", flat=True).first()

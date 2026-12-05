@@ -11,6 +11,7 @@ from contactUs.models import Comment, Subscriber
 from package.models import Category, Custom, Feature, Notification, Order, Package
 from personnel.models import Personnel
 from project.models import Project
+from social.models import SocialClick, SocialLink
 from testimonial.models import Testimonials
 from vacancy.models import Vacancy
 
@@ -22,6 +23,7 @@ from .serializers import (
     PackageSerializer,
     PersonnelSerializer,
     ProjectSerializer,
+    SocialLinkSerializer,
     SubscriberSerializer,
     TestimonialSerializer,
     VacancySerializer,
@@ -301,3 +303,26 @@ class SearchView(PublicAPIView):
             )
 
         return Response({"query": query, "results": results})
+
+
+class SocialLinkListView(PublicAPIView):
+    """Active social links for the floating follow widget."""
+
+    def get(self, request):
+        links = SocialLink.objects.filter(is_active=True)
+        return Response(SocialLinkSerializer(links, many=True).data)
+
+
+class SocialClickCreateView(PublicAPIView):
+    """Record a click on a floating social link."""
+
+    def post(self, request, pk):
+        link = get_object_or_404(SocialLink, pk=pk, is_active=True)
+        SocialClick.objects.create(
+            link=link,
+            platform=link.platform,
+            page=str(request.data.get("page", ""))[:500],
+            referrer=(request.META.get("HTTP_REFERER") or "")[:500],
+            user_agent=(request.META.get("HTTP_USER_AGENT") or "")[:500],
+        )
+        return Response({"ok": True}, status=status.HTTP_201_CREATED)

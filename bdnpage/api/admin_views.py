@@ -1,7 +1,10 @@
+from datetime import timedelta
+
 from django.contrib.auth import authenticate
 from django.db.models import Count
-from django.db.models.functions import TruncMonth
+from django.db.models.functions import TruncDate, TruncMonth
 from django.contrib.auth.models import User
+from django.utils import timezone
 from rest_framework import permissions, status, viewsets
 from rest_framework.authtoken.models import Token
 from rest_framework.response import Response
@@ -11,6 +14,7 @@ from contactUs.models import Comment, Subscriber
 from package.models import Category, Custom, Feature, Notification, Order, Package
 from personnel.models import Personnel
 from project.models import Project
+from social.models import PLATFORM_CHOICES, SocialClick, SocialLink
 from testimonial.models import Testimonials
 from vacancy.models import Vacancy
 
@@ -26,6 +30,7 @@ from .admin_serializers import (
     AdminSubscriberSerializer,
     AdminOrderSerializer,
     AdminNotificationSerializer,
+    AdminSocialLinkSerializer,
 )
 
 
@@ -83,6 +88,8 @@ class StatsView(APIView):
                 "comments": Comment.objects.count(),
                 "subscribers": Subscriber.objects.count(),
                 "notifications_unread": Notification.objects.filter(is_read=False).count(),
+                "social_clicks": SocialClick.objects.count(),
+                "social_links": SocialLink.objects.filter(is_active=True).count(),
             }
         )
 
@@ -246,3 +253,76 @@ class AdminNotificationViewSet(viewsets.ModelViewSet):
     serializer_class = AdminNotificationSerializer
     permission_classes = [IsAdminUserPermission]
     http_method_names = ["get", "patch", "head", "options"]
+
+
+class AdminSocialLinkViewSet(viewsets.ModelViewSet):
+    queryset = SocialLink.objects.all()
+    serializer_class = AdminSocialLinkSerializer
+    permission_classes = [IsAdminUserPermission]
+
+
+class SocialStatsView(APIView):
+    permission_classes = [IsAdminUserPermission]
+
+    def get(self, request):
+        today = timezone.localdate()
+        start = today - timedelta(days=13)
+        clicks = SocialClick.objects.all()
+        labels = dict(PLATFORM_CHOICES)
+
+        by_platform = [
+            {
+                "platform": row["platform"],
+                "label": labels.get(row["platform"], row["platform"]),
+                "count": row["count"],
+            }
+            for row in clicks.values("platform")
+            .annotate(count=Count("id"))
+            .order_by("-count")
+        ]
+
+        rows = (
+            clicks.filter(created_at__date__gte=start)
+            .annotate(day=TruncDate("created_at"))
+            .values("day", "platform")
+            .annotate(count=Count("id"))
+        )
+        counts = {(row["day"], row["platform"]): row["count"] for row in rows}
+
+        daily = []
+        for offset in range(14):
+            day = start + timedelta(days=offset)
+            entry = {"date": day.strftime("%b %d"), "total": 0}
+            for platform, _ in PLATFORM_CHOICES:
+                value = counts.get((day, platform), 0)
+                entry[platform] = value
+                entry["total"] += value
+            daily.append(entry)
+
+        recent = [
+            {
+                "id": click.id,
+                "platform": click.platform,
+                "label": labels.get(click.platform, click.platform),
+                "page": click.page,
+                "created_at": click.created_at.isoformat(),
+            }
+            for click in clicks.order_by("-created_at")[:20]
+        ]
+
+        return Response(
+            {
+                "total_clicks": clicks.count(),
+                "today": clicks.filter(created_at__date=today).count(),
+                "last7": clicks.filter(
+                    created_at__date__gte=today - timedelta(days=6)
+                ).count(),
+                "active_links": SocialLink.objects.filter(is_active=True).count(),
+                "by_platform": by_platform,
+                "daily": daily,
+                "recent": recent,
+                "platforms": [
+                    {"value": value, "label": label} for value, label in PLATFORM_CHOICES
+                ],
+            }
+        )

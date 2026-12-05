@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import {
   Activity,
+  ArrowUpRight,
   Boxes,
   FileText,
   FolderKanban,
@@ -9,6 +10,7 @@ import {
   MessageSquare,
   Package,
   Settings,
+  Share2,
   ShoppingBag,
   User,
   Users,
@@ -38,6 +40,7 @@ const statCards = [
   { key: "orders", label: "Orders", icon: ShoppingBag, color: "#ef4444", to: "/dashboard/orders" },
   { key: "comments", label: "Comments", icon: FileText, color: "#64748b", to: "/dashboard/comments" },
   { key: "subscribers", label: "Subscribers", icon: User, color: "#14b8a6", to: "/dashboard/subscribers" },
+  { key: "social_clicks", label: "Social clicks", icon: Share2, color: "#f43f5e", to: "/dashboard/social" },
 ];
 
 const PIE_COLORS = ["#f7941d", "#6366f1", "#0ea5e9", "#10b981", "#ec4899"];
@@ -47,12 +50,14 @@ export function AdminDashboard() {
   const [stats, setStats] = useState<Record<string, number> | null>(null);
   const [activity, setActivity] = useState<any[]>([]);
   const [chartData, setChartData] = useState<{ monthly: any[]; distribution: any[] } | null>(null);
+  const [social, setSocial] = useState<any>(null);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     adminApi.stats().then(setStats).catch((e) => setError(e.message));
     adminApi.activity().then(setActivity).catch(() => {});
     adminApi.chartData().then(setChartData).catch(() => {});
+    adminApi.socialStats().then(setSocial).catch(() => {});
   }, []);
 
   return (
@@ -164,6 +169,48 @@ export function AdminDashboard() {
               </div>
             )}
           </div>
+        </div>
+      </div>
+
+      <div className="admin-card admin-social-card">
+        <div className="admin-chart-head">
+          <h2>Social media performance</h2>
+          <span>Clicks from the floating follow button</span>
+        </div>
+        <div className="admin-social-card-body">
+          <div className="admin-social-total">
+            <span>{social?.total_clicks ?? 0}</span>
+            <small>total clicks</small>
+            <em>{social ? `${social.today} today · ${social.last7} this week` : ""}</em>
+          </div>
+          <div className="admin-social-platforms">
+            {(social?.by_platform ?? []).slice(0, 4).map((platform: any) => (
+              <div key={platform.platform} className="admin-social-platform">
+                <span>{platform.label}</span>
+                <div className="track">
+                  <span
+                    style={{
+                      width: `${Math.max(
+                        4,
+                        (platform.count / Math.max(1, social.by_platform[0]?.count ?? 1)) * 100,
+                      )}%`,
+                    }}
+                  />
+                </div>
+                <strong>{platform.count}</strong>
+              </div>
+            ))}
+            {(!social || social.by_platform.length === 0) && (
+              <p className="admin-muted">No social clicks yet.</p>
+            )}
+          </div>
+          <button
+            type="button"
+            className="btn btn-ghost"
+            onClick={() => navigate("/dashboard/social")}
+          >
+            Open social dashboard <ArrowUpRight size={16} />
+          </button>
         </div>
       </div>
 

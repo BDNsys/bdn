@@ -6,6 +6,7 @@ from contactUs.models import Comment, Subscriber
 from package.models import Category, Feature, Package
 from personnel.models import Personnel
 from project.models import Project
+from social.models import SocialLink
 from testimonial.models import Testimonials
 from vacancy.models import Vacancy
 
@@ -150,6 +151,12 @@ class VacancySerializer(serializers.ModelSerializer):
             "added_date",
             "application_deadline",
         ]
+
+
+class SocialLinkSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = SocialLink
+        fields = ["id", "platform", "label", "url"]
 
 
 class ContactSerializer(serializers.ModelSerializer):

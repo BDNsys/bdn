@@ -50,6 +50,7 @@ INSTALLED_APPS = [
     'package',
     'personnel',
     'vacancy',
+    'social',
 ]
 
 MIDDLEWARE = [
