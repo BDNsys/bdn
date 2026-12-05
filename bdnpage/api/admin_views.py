@@ -252,7 +252,7 @@ class AdminNotificationViewSet(viewsets.ModelViewSet):
     queryset = Notification.objects.all()
     serializer_class = AdminNotificationSerializer
     permission_classes = [IsAdminUserPermission]
-    http_method_names = ["get", "patch", "head", "options"]
+    http_method_names = ["get", "patch", "delete", "head", "options"]
 
 
 class AdminSocialLinkViewSet(viewsets.ModelViewSet):

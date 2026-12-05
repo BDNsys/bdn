@@ -5,7 +5,12 @@ from django.urls import reverse
 from django.contrib.auth.models import User, Group
 class Category(models.Model):
     name=models.CharField(max_length=200)
-    image=models.FileField(upload_to='images/icons' , validators=[FileExtensionValidator(['svg'])])
+    image=models.FileField(
+        upload_to='images/icons',
+        validators=[FileExtensionValidator(['svg', 'png', 'jpg', 'jpeg', 'webp'])],
+        null=True,
+        blank=True,
+    )
     description = models.TextField(max_length=1000, null=True,blank=True)
     def get_absolute_url(self):
         return reverse("package:category_list")
@@ -15,7 +20,7 @@ class Category(models.Model):
 # Create your models here.
 class Feature(models.Model):
     name = models.CharField(max_length=200)
-    description = models.TextField(max_length=1000)
+    description = models.TextField(max_length=1000, blank=True)
     price = models.FloatField(default=0)
     category=models.ForeignKey(Category, on_delete=models.SET_NULL, null=True, blank=True)
 
@@ -33,7 +38,7 @@ class Package(models.Model):
     name = models.CharField(max_length=200)
     features = models.ManyToManyField(Feature, blank=True)
     image = models.ImageField(upload_to='images/' ,blank=True, null=True)
-    description = models.TextField(max_length=1000)
+    description = models.TextField(max_length=1000, blank=True)
     most_pop=models.BooleanField(default=False)
     added_date = models.DateTimeField(auto_now_add=True)
     sort_order = models.IntegerField(default=0)

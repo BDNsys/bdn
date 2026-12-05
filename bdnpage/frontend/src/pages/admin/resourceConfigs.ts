@@ -26,6 +26,7 @@ export type ResourceConfig = {
   fields: FieldConfig[];
   columns: string[];
   titleField: string;
+  canCreate?: boolean;
 };
 
 export const resources: Record<string, ResourceConfig> = {
@@ -49,7 +50,7 @@ export const resources: Record<string, ResourceConfig> = {
     title: "Projects",
     endpoint: "projects",
     titleField: "title",
-    columns: ["title", "category", "date", "added_date"],
+    columns: ["title", "category_name", "date", "added_date"],
     fields: [
       { name: "title", label: "Title", type: "text", required: true },
       { name: "description", label: "Description", type: "textarea" },
@@ -65,7 +66,7 @@ export const resources: Record<string, ResourceConfig> = {
           { value: "4", label: "Digital Marketing" },
         ],
       },
-      { name: "date", label: "Date", type: "text" },
+      { name: "date", label: "Date", type: "date" },
       { name: "is_logo", label: "Show as logo card", type: "boolean", help: "Fits the image inside the card instead of cropping it." },
     ],
   },
@@ -96,8 +97,17 @@ export const resources: Record<string, ResourceConfig> = {
       { name: "description", label: "Description", type: "textarea" },
       { name: "location", label: "Location", type: "text" },
       { name: "company", label: "Company", type: "text" },
-      { name: "salary", label: "Salary", type: "text" },
-      { name: "job_type", label: "Job type", type: "text" },
+      { name: "salary", label: "Salary", type: "number" },
+      {
+        name: "job_type",
+        label: "Job type",
+        type: "select",
+        options: [
+          { value: "Full-time", label: "Full-time" },
+          { value: "Part-time", label: "Part-time" },
+          { value: "Contract", label: "Contract" },
+        ],
+      },
       { name: "application_deadline", label: "Deadline", type: "date" },
     ],
   },
@@ -131,12 +141,12 @@ export const resources: Record<string, ResourceConfig> = {
     title: "Features",
     endpoint: "features",
     titleField: "name",
-    columns: ["name", "category", "price"],
+    columns: ["name", "category_name", "price"],
     fields: [
       { name: "name", label: "Name", type: "text", required: true },
       { name: "description", label: "Description", type: "textarea" },
       { name: "price", label: "Price", type: "number" },
-      { name: "category", label: "Category ID", type: "number" },
+      { name: "category", label: "Category", type: "select", help: "Group this feature under a category." },
     ],
   },
   comments: {
@@ -170,5 +180,6 @@ export const resources: Record<string, ResourceConfig> = {
     titleField: "message",
     columns: ["user", "order", "message", "is_read", "created_at"],
     fields: [{ name: "is_read", label: "Read", type: "boolean" }],
+    canCreate: false,
   },
 };

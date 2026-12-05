@@ -16,21 +16,37 @@ class AdminCategorySerializer(serializers.ModelSerializer):
 
 
 class AdminFeatureSerializer(serializers.ModelSerializer):
+    category_name = serializers.SerializerMethodField()
+
     class Meta:
         model = Feature
-        fields = ["id", "name", "description", "price", "category"]
+        fields = ["id", "name", "description", "price", "category", "category_name"]
+
+    def get_category_name(self, obj):
+        return obj.category.name if obj.category else None
 
 
 class AdminPackageSerializer(serializers.ModelSerializer):
     class Meta:
         model = Package
-        fields = ["id", "name", "description", "image", "most_pop", "sort_order", "features"]
+        fields = [
+            "id", "name", "description", "image", "most_pop",
+            "sort_order", "features", "added_date",
+        ]
 
 
 class AdminProjectSerializer(serializers.ModelSerializer):
+    category_name = serializers.SerializerMethodField()
+
     class Meta:
         model = Project
-        fields = ["id", "title", "description", "link", "image", "category", "date", "is_logo"]
+        fields = [
+            "id", "title", "description", "link", "image",
+            "category", "category_name", "date", "is_logo", "added_date",
+        ]
+
+    def get_category_name(self, obj):
+        return obj.category.name if obj.category else None
 
 
 class AdminPersonnelSerializer(serializers.ModelSerializer):
@@ -45,7 +61,7 @@ class AdminPersonnelSerializer(serializers.ModelSerializer):
 class AdminTestimonialSerializer(serializers.ModelSerializer):
     class Meta:
         model = Testimonials
-        fields = ["id", "person", "position", "testimonial", "image"]
+        fields = ["id", "person", "position", "testimonial", "image", "added_date"]
 
 
 class AdminVacancySerializer(serializers.ModelSerializer):

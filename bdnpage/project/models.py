@@ -9,7 +9,7 @@ class Project(models.Model):
     title = models.CharField(max_length=200)
     link = models.CharField(max_length=800 , null=True, blank =True)
     image = models.ImageField(upload_to='images/', null=True,)
-    description = models.TextField(max_length=1000)
+    description = models.TextField(max_length=1000, blank=True)
     added_date = models.DateTimeField(auto_now_add=True)
     category = models.ForeignKey(Category,blank=True,null=True,on_delete=models.SET_NULL)
     date=models.DateField(null=True, blank=True)

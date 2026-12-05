@@ -48,6 +48,31 @@ function buildFormData(config: ResourceConfig, form: Record<string, any>, files:
 
 const PAGE_SIZE = 8;
 
+function formatCell(value: any, key: string) {
+  if (value === null || value === undefined || value === "") return "—";
+  if (typeof value === "boolean") return value ? "Yes" : "No";
+  const text = String(value);
+  const looksLikeDate =
+    /^\d{4}-\d{2}-\d{2}$/.test(text) ||
+    key.endsWith("_date") ||
+    key.endsWith("_at") ||
+    key === "date" ||
+    key === "application_deadline";
+  if (looksLikeDate) {
+    const date = /^\d{4}-\d{2}-\d{2}$/.test(text)
+      ? new Date(`${text}T00:00:00`)
+      : new Date(text);
+    if (!Number.isNaN(date.getTime())) {
+      return date.toLocaleDateString(undefined, {
+        year: "numeric",
+        month: "short",
+        day: "numeric",
+      });
+    }
+  }
+  return text;
+}
+
 export function AdminResource() {
   const { resource } = useParams();
   const config = resource ? resources[resource] : undefined;
@@ -62,6 +87,7 @@ export function AdminResource() {
   const [query, setQuery] = useState("");
   const [page, setPage] = useState(1);
   const [allFeatures, setAllFeatures] = useState<any[]>([]);
+  const [allCategories, setAllCategories] = useState<any[]>([]);
 
   const load = async () => {
     if (!config) return;
@@ -90,6 +116,12 @@ export function AdminResource() {
           .then((d) => setAllFeatures(Array.isArray(d) ? d : []))
           .catch(() => setAllFeatures([]));
       }
+      if (config.key === "projects" || config.key === "features") {
+        adminApi
+          .list("categories")
+          .then((d) => setAllCategories(Array.isArray(d) ? d : []))
+          .catch(() => setAllCategories([]));
+      }
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [resource]);
@@ -99,7 +131,7 @@ export function AdminResource() {
   }
 
   const cfg = config as ResourceConfig;
-  const canCreate = cfg.fields.length > 0;
+  const canCreate = cfg.fields.length > 0 && cfg.canCreate !== false;
   const canEdit = cfg.fields.length > 0;
 
   const filtered = useMemo(() => {
@@ -117,16 +149,26 @@ export function AdminResource() {
   function openCreate() {
     setForm(emptyForm(cfg));
     setFiles({});
+    setError(null);
     setModal({ mode: "create" });
   }
 
   function openEdit(row: any) {
     setForm(toForm(cfg, row));
     setFiles({});
+    setError(null);
     setModal({ mode: "edit", row });
   }
 
   async function save() {
+    const missing = cfg.fields.find(
+      (f) => f.required && !String(form[f.name] ?? "").trim(),
+    );
+    if (missing) {
+      setError(`${missing.label} is required.`);
+      return;
+    }
+
     setSaving(true);
     setError(null);
     try {
@@ -218,17 +260,22 @@ export function AdminResource() {
             <input type="file" accept="image/*" onChange={(e) => setFiles((prev) => ({ ...prev, [f.name]: e.target.files?.[0] || null }))} />
           </div>
         );
-      case "select":
+      case "select": {
+        const options =
+          f.name === "category" && allCategories.length > 0
+            ? allCategories.map((c) => ({ value: String(c.id), label: c.name }))
+            : f.options ?? [];
         return (
           <select value={val ?? ""} onChange={(e) => set(e.target.value)} required={f.required}>
             <option value="">—</option>
-            {f.options?.map((o) => (
+            {options.map((o) => (
               <option key={o.value} value={o.value}>
                 {o.label}
               </option>
             ))}
           </select>
         );
+      }
       default:
         return <input type="text" value={val ?? ""} onChange={(e) => set(e.target.value)} required={f.required} />;
     }
@@ -281,9 +328,7 @@ export function AdminResource() {
                 {pageRows.map((row) => (
                   <tr key={row.id}>
                     {cfg.columns.map((c) => (
-                      <td key={c}>
-                        {typeof row[c] === "boolean" ? (row[c] ? "Yes" : "No") : String(row[c] ?? "—")}
-                      </td>
+                      <td key={c}>{formatCell(row[c], c)}</td>
                     ))}
                     <td className="admin-actions-cell">
                       {canEdit && (
@@ -333,6 +378,7 @@ export function AdminResource() {
               </button>
             </div>
             <div className="admin-modal-body">
+              {error && <div className="admin-error">{error}</div>}
               {cfg.fields.map((f) => (
                 <div className="admin-field" key={f.name}>
                   <label>

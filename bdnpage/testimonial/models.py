@@ -5,9 +5,9 @@ from django.urls import reverse
 # Create your models here.
 class Testimonials(models.Model):
     person = models.CharField(max_length=200)
-    position = models.CharField(max_length=800)
+    position = models.CharField(max_length=800, blank=True)
     image = models.ImageField(upload_to='images/', null=True,)
-    testimonial = models.TextField(max_length=1000)
+    testimonial = models.TextField(max_length=1000, blank=True)
     added_date = models.DateTimeField(auto_now_add=True)
 
     def get_absolute_url(self):

@@ -6,6 +6,7 @@ import {
   ChevronRight,
   FileText,
   FolderKanban,
+  Globe,
   ImageIcon,
   LayoutDashboard,
   LogOut,
@@ -100,11 +101,17 @@ export function AdminLayout() {
             <Search size={16} />
             <input type="text" placeholder="Search…" disabled />
           </div>
-          <div className="admin-topbar-user">
-            <div className="admin-avatar">A</div>
-            <div className="admin-user-meta">
-              <div className="admin-user-name">admin</div>
-              <div className="admin-user-role">Superadmin</div>
+          <div className="admin-topbar-right">
+            <a className="admin-site-link" href="/">
+              <Globe size={16} />
+              <span>Back to website</span>
+            </a>
+            <div className="admin-topbar-user">
+              <div className="admin-avatar">A</div>
+              <div className="admin-user-meta">
+                <div className="admin-user-name">admin</div>
+                <div className="admin-user-role">Superadmin</div>
+              </div>
             </div>
           </div>
         </header>
